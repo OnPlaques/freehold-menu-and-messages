@@ -6,12 +6,12 @@ export const Route = createFileRoute("/contact")({
       { title: "Visit & Contact | Freehold Chicken Cafe" },
       {
         name: "description",
-        content: "Find contact information, opening hours and directions for Freehold in Nakuru.",
+        content: "Find Freehold’s exact location in Nakuru, contact details and directions.",
       },
       { property: "og:title", content: "Visit & Contact | Freehold Chicken Cafe" },
       {
         property: "og:description",
-        content: "Find contact information, opening hours and directions for Freehold in Nakuru.",
+        content: "Find Freehold’s exact location in Nakuru, contact details and directions.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

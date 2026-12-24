@@ -1,7 +1,7 @@
 # Current work
 
-- Add the six chicken prices once the owner supplies a clearer photo of the main-dishes page.
-- Await the missing chicken prices, address, verified map, hours, and approved business information. Visible menu prices are now used in basket totals; unlisted prices are confirmed by the cafe on WhatsApp.
+- Keep the six chicken prices unconfirmed: the owner has only the cropped menu photo. Update them only if the owner supplies the prices separately.
+- Await hours, optional street address, parking details and approved business information. Exact map coordinates and directions are configured. Visible menu prices are used in basket totals; unlisted prices are confirmed by the cafe on WhatsApp.
 - Await actual cafe/team/space photographs and owner review of journal and privacy drafts.
 - Await public site address for sitemap.
 - Full Lighthouse and assistive-technology audits remain unverified.

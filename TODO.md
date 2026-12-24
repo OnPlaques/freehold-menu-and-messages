@@ -1,8 +1,8 @@
 # Owner information required before launch
 
-- Full address, verified map embed and directions link, parking details.
+- Street address (optional) and parking details. Exact coordinates, map embed and directions link are configured.
 - Opening hours and breakfast service times.
-- Clear photo of the main-dishes page with the six missing chicken prices; confirm serving sizes, ingredients and availability.
+- Six chicken prices remain unconfirmed because the only menu photo crops them out; confirm serving sizes, ingredients and availability.
 - Ingredient, allergen, dietary and spice details. No halal status asserted.
 - Pickup arrangements, delivery areas and fees, payment arrangements.
 - Reservation availability and business-approved time restrictions.

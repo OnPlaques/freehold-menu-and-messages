@@ -1218,13 +1218,13 @@ export function ContactPage() {
       <Intro
         label="Come on over"
         title="Find your way to Freehold."
-        description="Good food and warm company in Nakuru, Kenya. The exact address and contact details are awaiting the owner’s confirmation."
+        description="Good food and warm company in Nakuru, Kenya. Use the exact map and directions below to find us."
       />
       <div className="page-content form-layout">
         <div className="form-stack">
           <h2>Visit & contact</h2>
           <div>
-            <Eyebrow>Our address</Eyebrow>
+            <Eyebrow>Our location</Eyebrow>
             <p>
               {business.address || "[ADDRESS]"}
               <br />
@@ -1282,7 +1282,7 @@ export function ContactPage() {
           )}
           <div className="notice mt-6">
             {business.phone && business.whatsapp
-              ? "Call or message the cafe using the links above. Message us for directions."
+              ? "Call or message the cafe using the links above. Use the map or directions link to find us."
               : "Phone, WhatsApp and directions links stay disabled until the real details are provided."}
           </div>
         </div>
