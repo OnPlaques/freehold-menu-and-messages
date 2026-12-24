@@ -409,14 +409,10 @@ export function Visit() {
       <div className="visit-info">
         <div>
           <MapPin size={21} strokeWidth={1.3} />
-          <h4>Find us in Nakuru</h4>
-          <p>
-            {business.address || "[ADDRESS]"}
-            <br />
-            Nakuru, Kenya
-          </p>
-          <ContactAction kind="directions">
-            {business.directionsUrl ? "Get directions ↗" : "Ask for directions on WhatsApp ↗"}
+          <h4>Looking for us?</h4>
+          <p>Nakuru, Kenya</p>
+          <ContactAction kind="directions" className="text-link" label="Find us on Google Maps">
+            Find us on Google Maps <ArrowRight size={14} />
           </ContactAction>
         </div>
         <div>
