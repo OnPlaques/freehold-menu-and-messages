@@ -1,5 +1,4 @@
 # Owner information required before launch
-- Real WhatsApp and telephone numbers. Sending and calling stay disabled.
 - Full address, verified map embed and directions link, parking details.
 - Opening hours and breakfast service times.
 - Confirmed menu, all KSh prices, serving sizes, descriptions and availability.

@@ -473,6 +473,7 @@ export function Home() {
   );
 }
 export function ConfigurationNotice({ order = false }: { order?: boolean }) {
+  if (!order && validKenyanPhone(business.whatsapp)) return null;
   return (
     <div className="notice">
       {order
@@ -1235,7 +1236,9 @@ export function ContactPage() {
             </div>
           )}
           <div className="notice mt-6">
-            Phone, WhatsApp and directions links stay disabled until the real details are provided.
+            {business.phone && business.whatsapp
+              ? "Call or message the cafe using the links above. Directions await a verified address."
+              : "Phone, WhatsApp and directions links stay disabled until the real details are provided."}
           </div>
         </div>
       </div>

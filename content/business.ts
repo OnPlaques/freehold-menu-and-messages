@@ -1,8 +1,8 @@
 export const business = {
   name: "Freehold Chicken Cafe",
   city: "Nakuru, Kenya",
-  phone: "",
-  whatsapp: "",
+  phone: "0720978986",
+  whatsapp: "0720978986",
   address: "",
   email: "",
   hours: "",

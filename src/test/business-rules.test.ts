@@ -7,8 +7,13 @@ import {
   canSendOrder,
   whatsappUrl,
 } from "../../content/rules";
-import { menu } from "../../content/business";
+import { menu, business } from "../../content/business";
 describe("Owner service rules", () => {
+  it("uses the owner’s number for calls and WhatsApp", () => {
+    expect(business.phone).toBe("0720978986");
+    expect(business.whatsapp).toBe("0720978986");
+    expect(whatsappUrl(business.whatsapp, "Hello")).toBe("https://wa.me/254720978986?text=Hello");
+  });
   it("accepts the three Kenyan phone formats", () => {
     expect(validKenyanPhone("0712345678")).toBe(true);
     expect(validKenyanPhone("0112345678")).toBe(true);
