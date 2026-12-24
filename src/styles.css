@@ -573,6 +573,7 @@ label textarea {
   padding: 9px 0;
 }
 .whatsapp-contact {
+  margin-top: 12px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
