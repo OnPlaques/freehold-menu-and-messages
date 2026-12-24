@@ -1,23 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
-
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { Home, photos } from "@/components/cafe";
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: "Freehold Chicken Cafe | Good chicken, quietly done well." },
+      {
+        name: "description",
+        content:
+          "Discover Freehold Chicken Cafe in Nakuru, Kenya. Explore chicken dishes, plan your meal or request a table.",
+      },
+      { property: "og:title", content: "Freehold Chicken Cafe | Nakuru" },
+      {
+        property: "og:description",
+        content: "Good chicken, quietly done well. A warm welcome in Nakuru.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:image", content: photos.roast },
+      { name: "twitter:image", content: photos.roast },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+    scripts: [
+      {
+        type: "application/ld+json",
+        children: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "Restaurant",
+          name: "Freehold Chicken Cafe",
+          description: "A chicken-focused cafe and eatery in Nakuru, Kenya.",
+          servesCuisine: ["Chicken", "Kenyan"],
+          address: { "@type": "PostalAddress", addressLocality: "Nakuru", addressCountry: "KE" },
+        }),
+      },
+    ],
+  }),
+  component: Home,
 });
-
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
-}

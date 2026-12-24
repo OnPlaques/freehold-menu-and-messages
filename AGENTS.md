@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Website architecture
+- Use TanStack Start file routes with shared presentation components; this is the supported platform stack rather than Next.js.
+- Centralise owner-managed business data, menu and content in typed root content files so missing business facts remain explicit.
+- Keep requests client-side and WhatsApp-based, without stored submissions or payments, as explicitly required by the owner.
