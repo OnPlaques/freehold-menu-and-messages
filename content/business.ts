@@ -19,7 +19,7 @@ export type MenuItem = {
   description: string;
   category: string;
   price: number | null;
-  image?: "roast" | "fried" | "grilled" | "breakfast";
+  image?: "roast" | "fried" | "grilled" | "breakfast" | "chapati" | "mukimo";
   dietary: string;
   spice: string;
 };
@@ -78,6 +78,7 @@ export const menu: MenuItem[] = [
     description: "A quarter chicken served with mukimo.",
     category: "Chicken",
     price: 430,
+    image: "mukimo",
     dietary: "Ingredients awaiting confirmation",
     spice: "Spice level to be confirmed",
   },
@@ -96,6 +97,7 @@ export const menu: MenuItem[] = [
     description: "One chapati.",
     category: "Snacks",
     price: 40,
+    image: "chapati",
     dietary: "Ingredients awaiting confirmation",
     spice: "To be confirmed",
   },

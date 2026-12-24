@@ -47,11 +47,15 @@ import roast from "@/assets/roast.asset.json";
 import fried from "@/assets/fried.asset.json";
 import grilled from "@/assets/grilled.asset.json";
 import breakfast from "@/assets/breakfast.asset.json";
+import chapati from "@/assets/chapati.asset.json";
+import mukimo from "@/assets/mukimo-chicken.asset.json";
 export const photos = {
   roast: roast.url,
   fried: fried.url,
   grilled: grilled.url,
   breakfast: breakfast.url,
+  chapati: chapati.url,
+  mukimo: mukimo.url,
 };
 export const routeNames = [
   ["Menu", "/menu"],
@@ -359,8 +363,8 @@ export function FoodPhoto({
       src={photos[image]}
       alt={alt}
       className={className}
-      width={image === "roast" ? 960 : 1200}
-      height={image === "roast" ? 1200 : 900}
+      width={image === "chapati" ? 720 : image === "mukimo" ? 736 : image === "roast" ? 960 : 1200}
+      height={image === "chapati" ? 922 : image === "mukimo" ? 981 : image === "roast" ? 1200 : 900}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
     />
