@@ -10,7 +10,6 @@ export const business = {
   mapUrl: "https://www.google.com/maps?q=-0.3136,36.06441&z=17&output=embed",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=-0.3136%2C36.06441",
   siteUrl: "",
-  socials: [] as { name: string; url: string }[],
 };
 export const categories = ["All", "Chicken", "Snacks", "Drinks"] as const;
 export type MenuItem = {

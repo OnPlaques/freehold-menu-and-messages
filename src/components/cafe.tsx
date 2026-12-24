@@ -278,15 +278,6 @@ export function Footer() {
                   <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
                 </ContactAction>
                 <Link to="/contact">Visit & Contact</Link>
-                {business.socials.length ? (
-                  business.socials.map((s) => (
-                    <a key={s.name} href={s.url}>
-                      {s.name}
-                    </a>
-                  ))
-                ) : (
-                  <span>Social links awaiting confirmation</span>
-                )}
               </div>
             </div>
           </div>
@@ -909,7 +900,6 @@ export function ReservationPage() {
       />
       <div className="page-content form-layout">
         <div>
-          <FoodPhoto image="breakfast" alt="A warm, sunlit table setting" className="story-photo" />
           <h2>We look forward to welcoming you.</h2>
           <p>
             All reservation times are in East Africa Time (UTC+3). Opening hours:{" "}
