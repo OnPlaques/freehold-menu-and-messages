@@ -28,9 +28,14 @@ export function basketTotal(items: MenuItem[], basket: Record<string, number>) {
 export function canSendOrder(items: MenuItem[], basket: Record<string, number>) {
   return validKenyanPhone(business.whatsapp) && items.some((i) => (basket[i.id] ?? 0) > 0);
 }
+function internationalPhone(phone: string) {
+  return phone.replace(/[\s+-]/g, "").replace(/^0/, "254");
+}
+export function callUrl(phone: string) {
+  return `tel:+${internationalPhone(phone)}`;
+}
 export function whatsappUrl(phone: string, message: string) {
-  const normal = phone.replace(/[\s+-]/g, "").replace(/^0/, "254");
-  return `https://wa.me/${normal}?text=${encodeURIComponent(message)}`;
+  return `https://wa.me/${internationalPhone(phone)}?text=${encodeURIComponent(message)}`;
 }
 export function priceLabel(value: number | null) {
   return value === null ? "Price to be confirmed" : `KSh ${value.toLocaleString("en-KE")}`;

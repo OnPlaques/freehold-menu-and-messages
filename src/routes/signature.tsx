@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { SignaturePage } from "@/components/cafe";
+import { SignaturePage } from "@/components/pages/dishes";
 export const Route = createFileRoute("/signature")({
   head: () => ({
     meta: [

@@ -7,8 +7,8 @@
 - Pickup arrangements, delivery areas and fees, payment arrangements.
 - Reservation availability and business-approved time restrictions.
 - Event capacities, facilities and conditions; catering package contents, prices and minimum numbers.
-- Owner email address, social profiles and approved origin/team story.
-- Actual food, table, interior, exterior, chef/team and event photographs. Current food imagery is AI-generated, shown without a label at the owner’s request.
+- Owner email address and approved origin/team story (both are left off the site until supplied).
+- Actual photographs of the dishes still without one, plus space, team and events. Only the three genuine owner photos are used.
 - Approve or replace the three sample journal drafts; keep drafts out of indexing.
 - Review privacy notice under Kenya’s Data Protection Act 2019, confirm retention, lawful basis and data-rights contact.
 - Public site address for sitemap, canonical URLs and complete Restaurant structured data. No preview/guessed address used.

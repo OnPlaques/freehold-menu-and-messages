@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MenuPage } from "@/components/cafe";
+import { MenuPage } from "@/components/pages/menu";
 export const Route = createFileRoute("/menu")({
   validateSearch: (s: Record<string, unknown>): { category?: string } =>
     typeof s["category"] === "string" ? { category: s["category"] } : {},

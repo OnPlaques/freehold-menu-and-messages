@@ -16,4 +16,4 @@ Matching photos of quarter, half, three-quarter and full plain chicken; chicken 
 
 ## Presentation
 
-Spacious, consistent 4:3 card frames, ivory backgrounds, subtle borders, clear dish names, neat prices and clean spacing. No saturation, contrast, brightness filters, stretching or tight cropping. Reuse genuine food photographs only in general editorial sections where the caption matches the dish. Gallery shows the three genuine photographs only. Reservation page stays image-free. Never fabricate restaurant, team or premises photography.
+Spacious, consistent 4:3 card frames, ivory backgrounds, subtle borders, clear dish names, neat prices and clean spacing. No saturation, contrast, brightness filters, stretching or tight cropping. Photos appear only on their matching dishes, the home page dishes, the order list and the gallery. Story, events, catering, reservation and text sections stay photo-free; empty photo boxes appear on main menu cards only. Gallery shows the three genuine photographs only. Reservation page stays image-free. Never fabricate restaurant, team or premises photography.

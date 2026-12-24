@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { PrivacyPage } from "@/components/cafe";
+import { PrivacyPage } from "@/components/pages/privacy";
 export const Route = createFileRoute("/privacy")({
   head: () => ({
     meta: [

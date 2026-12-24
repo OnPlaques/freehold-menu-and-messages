@@ -33,3 +33,5 @@ use the editor.
 - Use TanStack Start file routes with shared presentation components; this is the supported platform stack rather than Next.js.
 - Centralise owner-managed business data, menu and content in typed root content files so missing business facts remain explicit.
 - Keep requests client-side and WhatsApp-based, without stored submissions or payments, as explicitly required by the owner.
+- Keep each page body in its own module under src/components/pages and only shared parts in src/components/cafe.tsx, so a visit downloads only the page it opens.
+- Serve fonts as project assets with preloads, not from a third-party font host, to avoid slow first paint and font flashes.

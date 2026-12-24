@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { ArticlePage } from "@/components/cafe";
+import { ArticlePage } from "@/components/pages/journal";
 import { articles } from "../../content/business";
 export const Route = createFileRoute("/journal/$slug")({
   loader: ({ params }) => {

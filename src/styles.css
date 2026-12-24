@@ -2,6 +2,28 @@
 @source "../src";
 @import "tw-animate-css";
 @custom-variant dark (&:is(.dark *));
+@font-face {
+  font-family: "Inter";
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/__l5e/assets-v1/01fcd9b8-c331-45e9-bda5-0bbc3d983eca/inter-latin.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-weight: 500;
+  font-display: swap;
+  src: url("/__l5e/assets-v1/50db0e4d-c133-4e2f-b64d-95e523995dfb/cormorant-garamond-latin-500-normal.woff2")
+    format("woff2");
+}
+@font-face {
+  font-family: "Cormorant Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/__l5e/assets-v1/371125f1-34da-419f-a482-ec65caf590f3/cormorant-garamond-latin-500-italic.woff2")
+    format("woff2");
+}
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -213,9 +235,8 @@ label textarea {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: color-mix(in srgb, var(--background) 96%, transparent);
+  background: var(--background);
   border-bottom: 1px solid var(--border);
-  backdrop-filter: blur(12px);
 }
 .header-inner {
   height: 96px;
@@ -357,25 +378,6 @@ label textarea {
   border: 1px solid var(--brass);
   z-index: -1;
 }
-.image-tag {
-  position: absolute;
-  left: -24px;
-  bottom: 51px;
-  background: var(--card);
-  padding: 17px 25px;
-  box-shadow: 0 5px 25px color-mix(in srgb, var(--espresso) 8%, transparent);
-  border-radius: 3px;
-  font-family: "Cormorant Garamond";
-  font-size: 24px;
-}
-.image-tag small {
-  display: block;
-  font-family: Inter;
-  font-size: 8px;
-  letter-spacing: 0.16em;
-  color: var(--primary);
-  margin-bottom: 3px;
-}
 .ritual-bar {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -438,6 +440,12 @@ label textarea {
   height: 100%;
   aspect-ratio: auto;
 }
+.dish-card .illustration {
+  border: 0;
+}
+.dish-card > h3:first-child {
+  margin-top: 4px;
+}
 .dish-card h3 {
   font-size: 28px;
   line-height: 1.2;
@@ -494,11 +502,6 @@ label textarea {
   grid-template-columns: 1fr 1fr;
   gap: 90px;
   align-items: center;
-}
-.story-photo {
-  height: auto;
-  aspect-ratio: 4 / 3;
-  border-radius: 4px;
 }
 .story-copy h2 {
   margin: 22px 0;
@@ -565,6 +568,10 @@ label textarea {
   font-size: 11px;
   opacity: 0.8;
 }
+.contact-link {
+  font-size: 15px;
+  padding: 9px 0;
+}
 .whatsapp-contact {
   display: inline-flex;
   align-items: center;
@@ -574,8 +581,8 @@ label textarea {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 44px;
+  height: 44px;
   border: 1px solid currentColor;
   border-radius: 50%;
   vertical-align: middle;
@@ -665,33 +672,18 @@ label textarea {
 }
 .order-item {
   display: grid;
-  grid-template-columns: 128px minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr) auto auto;
   gap: 18px;
   align-items: center;
   border-bottom: 1px solid var(--border);
   padding-bottom: 20px;
 }
-.order-item img,
-.order-item .illustration {
+.order-item img {
   width: 128px;
   height: 96px;
   aspect-ratio: 4 / 3;
   border-radius: 3px;
   border: 1px solid var(--border);
-}
-.order-item .illustration {
-  gap: 6px;
-  padding: 6px;
-  font-size: 9px;
-  line-height: 1.4;
-  text-align: center;
-}
-.order-item .placeholder-label {
-  font-size: 13px;
-}
-.order-item .placeholder-caption {
-  font-size: 9px;
-  letter-spacing: 0;
 }
 .order-item h3 {
   font-size: 26px;
@@ -794,6 +786,7 @@ label textarea {
 }
 .form-layout h2 {
   font-size: 40px;
+  margin-bottom: 16px;
 }
 .form-panel {
   background: var(--card);
@@ -838,6 +831,9 @@ label textarea {
 }
 .editorial-row p {
   font-size: 14px;
+}
+.more-heading {
+  margin: 0 0 30px;
 }
 .values {
   display: grid;
@@ -886,6 +882,7 @@ label textarea {
 }
 .article-card h2 {
   font-size: 36px;
+  margin: 12px 0;
 }
 .article-card p {
   font-size: 13px;
@@ -1027,12 +1024,6 @@ label textarea {
     margin-left: 12px;
     margin-right: 10px;
   }
-  .image-tag {
-    left: -12px;
-    bottom: 43px;
-    padding: 13px 20px;
-    font-size: 22px;
-  }
   .ritual-bar {
     gap: 18px;
     padding: 18px 0;
@@ -1138,11 +1129,10 @@ label textarea {
     padding: 22px;
   }
   .order-item {
-    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto;
     gap: 12px;
   }
-  .order-item img,
-  .order-item .illustration {
+  .order-item img {
     width: 96px;
     height: 72px;
   }
@@ -1150,7 +1140,22 @@ label textarea {
     font-size: 23px;
   }
   .order-item .add-control {
-    grid-column: 2 / -1;
+    grid-column: 1 / -1;
+  }
+  .add-btn,
+  .quantity button {
+    min-width: 44px;
+    height: 44px;
+  }
+  .filter {
+    padding: 11px 19px;
+  }
+  .footer-links {
+    gap: 2px;
+  }
+  .footer-links a:not(.whatsapp-icon),
+  .footer-bottom a {
+    padding: 10px 0;
   }
   .order-item p {
     font-size: 10px;

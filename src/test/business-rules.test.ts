@@ -6,12 +6,14 @@ import {
   basketTotal,
   canSendOrder,
   whatsappUrl,
+  callUrl,
 } from "../../content/rules";
 import { menu, business } from "../../content/business";
 describe("Owner service rules", () => {
   it("uses the owner’s number for calls and WhatsApp", () => {
     expect(business.phone).toBe("0720978986");
     expect(business.whatsapp).toBe("0720978986");
+    expect(callUrl(business.phone)).toBe("tel:+254720978986");
     expect(whatsappUrl(business.whatsapp, "Hello")).toBe("https://wa.me/254720978986?text=Hello");
   });
   it("matches the owner’s photographed menu and directly supplied chicken prices", () => {

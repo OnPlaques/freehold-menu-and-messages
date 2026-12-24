@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Home, photos } from "@/components/cafe";
+import { Home } from "@/components/pages/home";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -15,8 +15,6 @@ export const Route = createFileRoute("/")({
         content: "Good chicken, quietly done well. A warm welcome in Nakuru.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: photos.kienyeji },
-      { name: "twitter:image", content: photos.kienyeji },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [

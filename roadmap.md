@@ -10,3 +10,5 @@ Completed: all requested pages, ordering and enquiry interfaces, URL-based filte
 Uploaded food photos are assigned to Chicken Ugali (first Kienyeji photo, showing ugali), Chapati (second) and Chicken Mukimo (third), keeping existing dish names and prices.
 
 Food photography now uses the three genuine owner-supplied photos only. Await matching genuine photos for other dishes and drinks; clean placeholders are used meanwhile. Full-photo framing, consistent premium menu cards, all food pages, phone layouts and WhatsApp ordering passed browser checks; all 11 tests passed.
+
+Full website review: unneeded photos and empty photo boxes, bracketed placeholders and unconnected phone numbers removed; each page now loads its own small file and fonts are served with the site.

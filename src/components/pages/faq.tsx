@@ -1,0 +1,62 @@
+import { Link } from "@tanstack/react-router";
+import { Intro } from "@/components/cafe";
+
+const faqs = [
+  [
+    "How do I order?",
+    "Add dishes to your basket and request your order on WhatsApp. The cafe confirms prices and availability, and your order is final only once they reply.",
+  ],
+  [
+    "Do you offer delivery?",
+    "The ordering form supports a delivery request. Delivery areas, fees and availability must be confirmed directly by the cafe.",
+  ],
+  [
+    "How do I pay?",
+    "The cafe confirms payment arrangements when replying to your request. This website does not accept card payments.",
+  ],
+  [
+    "How do table reservations work?",
+    "Choose a future date and time in East Africa Time, then send a WhatsApp request. A table is not reserved until the cafe confirms it.",
+  ],
+  [
+    "Is the menu final?",
+    "The dishes and prices are supplied by the cafe. Ingredients, spice levels and availability still require confirmation.",
+  ],
+  [
+    "Can you accommodate allergies?",
+    "Allergen and dietary information is awaiting confirmation. Tell the cafe about any allergy before ordering. No allergen-free or halal claim is made on this website.",
+  ],
+  [
+    "Do you offer accommodation?",
+    "No. Freehold Chicken Cafe is a restaurant and cafe in Nakuru, not a hotel offering guest rooms.",
+  ],
+  [
+    "Can I enquire about an event or catering?",
+    "Yes. Use the event or catering enquiry form. Capacity, packages, costs and availability are confirmed by the cafe before any arrangement is final.",
+  ],
+];
+export function FaqPage() {
+  return (
+    <div className="container">
+      <Intro
+        label="A few helpful answers"
+        title="Before you pull up a chair."
+        description="Everything you need to know about ordering, reservations and your visit."
+      />
+      <div className="page-content prose">
+        {faqs.map(([q, a]) => (
+          <details className="faq-item" key={q}>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+        <p>
+          Still have a question?{" "}
+          <Link to="/contact" className="text-link">
+            Visit & contact
+          </Link>
+        </p>
+      </div>
+    </div>
+  );
+}

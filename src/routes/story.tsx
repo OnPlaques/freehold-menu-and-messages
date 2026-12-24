@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { StoryPage, photos } from "@/components/cafe";
+import { StoryPage } from "@/components/pages/story";
 export const Route = createFileRoute("/story")({
   head: () => ({
     meta: [
@@ -15,8 +15,6 @@ export const Route = createFileRoute("/story")({
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { property: "og:image", content: photos.mukimo },
-      { name: "twitter:image", content: photos.mukimo },
     ],
   }),
   component: StoryPage,
