@@ -1,5 +1,5 @@
 # Freehold photography briefs
-Every composition uses warm natural light, cream/ivory ceramics and linen, soft shadows and honest textures. Generated images are labelled illustrative and must never be presented as actual cafe, staff or customer photographs.
+Every composition uses warm natural light, cream/ivory ceramics and linen, soft shadows and honest textures. Generated images carry no on-page label (owner’s choice) and must never be presented as actual cafe, staff or customer photographs.
 
 1. Whole roast chicken — 4:5. Three-quarter close-up, golden roast, rosemary, grilled lemon, roasted potatoes. Generated illustrative image provided.
 2. Fried chicken — 4:3. Golden crunchy pieces, small sauce bowl, warm wood. Generated illustrative image provided.

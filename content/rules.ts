@@ -26,11 +26,7 @@ export function basketTotal(items: MenuItem[], basket: Record<string, number>) {
   return active.reduce((sum, i) => sum + (i.price ?? 0) * (basket[i.id] ?? 0), 0);
 }
 export function canSendOrder(items: MenuItem[], basket: Record<string, number>) {
-  return (
-    validKenyanPhone(business.whatsapp) &&
-    Object.values(basket).some((q) => q > 0) &&
-    basketTotal(items, basket) !== null
-  );
+  return validKenyanPhone(business.whatsapp) && items.some((i) => (basket[i.id] ?? 0) > 0);
 }
 export function whatsappUrl(phone: string, message: string) {
   const normal = phone.replace(/[\s+-]/g, "").replace(/^0/, "254");

@@ -48,7 +48,7 @@
   border-color: var(--border);
 }
 html {
-  scroll-behavior: smooth;
+  background: var(--background);
   scroll-padding-top: 100px;
 }
 body {
@@ -114,6 +114,7 @@ img {
   display: block;
   width: 100%;
   object-fit: cover;
+  background: var(--secondary);
 }
 input,
 textarea {
@@ -239,6 +240,48 @@ label textarea {
 }
 .mobile-toggle {
   display: none;
+}
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.desktop-nav {
+  margin-left: auto;
+}
+.basket-link {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+.basket-count {
+  position: absolute;
+  top: 1px;
+  right: 0;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 18px;
+  text-align: center;
+}
+.add-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.add-quantity {
+  min-width: 18px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 600;
 }
 .hero {
   display: grid;
@@ -511,7 +554,6 @@ label textarea {
 }
 .page-content {
   padding: 0 0 96px;
-  animation: entrance 0.5s ease-out;
 }
 .notice {
   border: 1px solid var(--border);
@@ -589,14 +631,26 @@ label textarea {
   color: var(--primary);
 }
 .add-btn {
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   border: 1px solid var(--border);
-  display: grid;
-  place-items: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border-radius: 4px;
   color: var(--primary);
   background: var(--card);
+  font-size: 12px;
+  font-weight: 500;
+}
+.add-btn:hover {
+  background: var(--primary);
+  color: var(--primary-foreground);
+}
+.add-btn-label {
+  width: auto;
+  padding: 0 14px;
 }
 .basket {
   background: var(--card);
@@ -804,21 +858,12 @@ label textarea {
 .skip-link:focus {
   top: 10px;
 }
-.page-transition {
-  animation: entrance 0.5s ease-out;
+.mobile-menu-panel,
+:has(+ .mobile-menu-panel) {
+  animation: none !important;
 }
 .hydration-mark {
   display: none;
-}
-@keyframes entrance {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
 }
 @media (min-width: 1440px) {
   .hero-image {
@@ -1038,6 +1083,9 @@ label textarea {
   .order-item h3 {
     font-size: 23px;
   }
+  .order-item .add-control {
+    grid-column: 2 / -1;
+  }
   .order-item p {
     font-size: 10px;
   }
@@ -1081,22 +1129,22 @@ label textarea {
     height: 100dvh;
     border-radius: 0 !important;
     padding: 60px 30px !important;
+    overflow-y: auto;
+    align-content: start;
   }
   .mobile-menu-links {
     display: flex;
     flex-direction: column;
-    gap: 20px;
-    margin-top: 35px;
+    gap: 12px;
+    margin-top: 16px;
   }
   .mobile-menu-links a {
     font-family: "Cormorant Garamond";
-    font-size: 33px;
+    font-size: 32px;
+    line-height: 1.3;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   *,
   *:before,
   *:after {

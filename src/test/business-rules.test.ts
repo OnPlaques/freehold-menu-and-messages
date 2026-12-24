@@ -41,8 +41,11 @@ describe("Owner service rules", () => {
       ),
     ).toBe(900);
   });
-  it("disables sending when essential details are unconfigured", () =>
-    expect(canSendOrder(menu, { roast: 1 })).toBe(false));
+  it("lets a filled basket be sent for the cafe to confirm prices", () => {
+    expect(canSendOrder(menu, { roast: 1 })).toBe(true);
+    expect(canSendOrder(menu, {})).toBe(false);
+    expect(canSendOrder(menu, { roast: 0 })).toBe(false);
+  });
   it("encodes WhatsApp requests without implying confirmation", () =>
     expect(whatsappUrl("0712345678", "Request: 2 × chicken")).toBe(
       "https://wa.me/254712345678?text=Request%3A%202%20%C3%97%20chicken",

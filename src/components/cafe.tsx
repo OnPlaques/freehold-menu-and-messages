@@ -1,4 +1,4 @@
-import { Link, useRouterState } from "@tanstack/react-router";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
   ArrowRight,
@@ -31,6 +31,7 @@ import {
   SelectContent,
   SelectItem,
 } from "@/components/ui/select";
+import { BasketProvider, useBasket } from "@/hooks/use-basket";
 import { business, menu, categories, articles, type MenuItem } from "../../content/business";
 import {
   priceLabel,
@@ -66,6 +67,50 @@ export function Wordmark() {
     </Link>
   );
 }
+function BasketLink() {
+  const { count } = useBasket();
+  return (
+    <Link
+      to="/order"
+      hash="basket"
+      className="basket-link"
+      aria-label={`View basket, ${count} ${count === 1 ? "item" : "items"}`}
+    >
+      <ShoppingBag size={20} strokeWidth={1.5} />
+      {count > 0 && <span className="basket-count">{count}</span>}
+    </Link>
+  );
+}
+function AddToBasket({ item }: { item: MenuItem }) {
+  const { basket, change } = useBasket();
+  const quantity = basket[item.id] ?? 0;
+  return (
+    <div className="add-control">
+      {quantity > 0 && (
+        <>
+          <button
+            className="add-btn"
+            aria-label={`Remove one ${item.name}`}
+            onClick={() => change(item.id, -1)}
+          >
+            <Minus size={15} />
+          </button>
+          <span className="add-quantity" aria-label={`${item.name} added`}>
+            {quantity}
+          </span>
+        </>
+      )}
+      <button
+        className={quantity > 0 ? "add-btn" : "add-btn add-btn-label"}
+        aria-label={`Add ${item.name} to basket`}
+        onClick={() => change(item.id, 1)}
+      >
+        {quantity === 0 && <span>Add to basket</span>}
+        <Plus size={15} />
+      </button>
+    </div>
+  );
+}
 export function Header() {
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -89,31 +134,34 @@ export function Header() {
               Order Now <ArrowRight size={14} />
             </Link>
           </nav>
-          <Dialog open={open} onOpenChange={setOpen}>
-            <DialogTrigger asChild>
-              <button className="mobile-toggle" aria-label="Open navigation">
-                <MenuIcon size={23} />
-              </button>
-            </DialogTrigger>
-            <DialogContent className="mobile-menu-panel">
-              <DialogTitle>
-                <Wordmark />
-              </DialogTitle>
-              <DialogDescription>
-                Good chicken. Warm company. Welcome to Freehold.
-              </DialogDescription>
-              <nav className="mobile-menu-links" aria-label="Mobile navigation">
-                {routeNames.map(([name, to]) => (
-                  <Link key={to} to={to} onClick={() => setOpen(false)}>
-                    {name}
+          <div className="header-actions">
+            <BasketLink />
+            <Dialog open={open} onOpenChange={setOpen}>
+              <DialogTrigger asChild>
+                <button className="mobile-toggle" aria-label="Open navigation">
+                  <MenuIcon size={23} />
+                </button>
+              </DialogTrigger>
+              <DialogContent className="mobile-menu-panel">
+                <DialogTitle>
+                  <Wordmark />
+                </DialogTitle>
+                <DialogDescription>
+                  Good chicken. Warm company. Welcome to Freehold.
+                </DialogDescription>
+                <nav className="mobile-menu-links" aria-label="Mobile navigation">
+                  {routeNames.map(([name, to]) => (
+                    <Link key={to} to={to} onClick={() => setOpen(false)}>
+                      {name}
+                    </Link>
+                  ))}
+                  <Link to="/order" onClick={() => setOpen(false)}>
+                    Order Now <ArrowRight size={20} />
                   </Link>
-                ))}
-                <Link to="/order" onClick={() => setOpen(false)}>
-                  Order Now <ArrowRight size={20} />
-                </Link>
-              </nav>
-            </DialogContent>
-          </Dialog>
+                </nav>
+              </DialogContent>
+            </Dialog>
+          </div>
           {ready && (
             <span data-testid="website-ready" className="hydration-mark">
               Ready
@@ -137,7 +185,13 @@ export function ContactAction({
         ? `tel:${business.phone}`
         : ""
       : kind === "directions"
-        ? business.directionsUrl
+        ? business.directionsUrl ||
+          (business.whatsapp
+            ? whatsappUrl(
+                business.whatsapp,
+                "Hello Freehold Chicken Cafe! Please share your location and directions.",
+              )
+            : "")
         : business.whatsapp
           ? whatsappUrl(business.whatsapp, "Hello Freehold Chicken Cafe!")
           : "";
@@ -219,10 +273,7 @@ export function Footer() {
         </div>
       </footer>
       <nav className="mobile-bottom" aria-label="Quick actions">
-        <Link to="/order">
-          <ShoppingBag size={18} />
-          Order
-        </Link>
+        <MobileOrderLink />
         <ContactAction kind="call">
           <Phone size={18} />
           Call
@@ -235,16 +286,22 @@ export function Footer() {
     </>
   );
 }
-export function Layout({ children }: { children: ReactNode }) {
-  const path = useRouterState({ select: (s) => s.location.pathname });
+function MobileOrderLink() {
+  const { count } = useBasket();
   return (
-    <>
+    <Link to="/order" {...(count > 0 ? { hash: "basket" } : {})}>
+      <ShoppingBag size={18} />
+      {count > 0 ? `View basket (${count})` : "Order"}
+    </Link>
+  );
+}
+export function Layout({ children }: { children: ReactNode }) {
+  return (
+    <BasketProvider>
       <Header />
-      <main id="main" key={path} className="page-transition">
-        {children}
-      </main>
+      <main id="main">{children}</main>
       <Footer />
-    </>
+    </BasketProvider>
   );
 }
 export function Eyebrow({ children }: { children: ReactNode }) {
@@ -281,7 +338,7 @@ export function FoodPhoto({
   return (
     <img
       src={photos[image]}
-      alt={`Illustrative generated image: ${alt}`}
+      alt={alt}
       className={className}
       width={image === "roast" ? 960 : 1200}
       height={image === "roast" ? 1200 : 900}
@@ -312,9 +369,7 @@ export function DishCard({ item }: { item: MenuItem }) {
       <p>{item.description}</p>
       <div className="dish-bottom">
         <span className="price">{priceLabel(item.price)}</span>
-        <Link to="/order" className="text-link">
-          Order <ArrowRight size={14} />
-        </Link>
+        <AddToBasket item={item} />
       </div>
     </article>
   );
@@ -341,7 +396,9 @@ export function Visit() {
             <br />
             Nakuru, Kenya
           </p>
-          <ContactAction kind="directions">Get directions ↗</ContactAction>
+          <ContactAction kind="directions">
+            {business.directionsUrl ? "Get directions ↗" : "Ask for directions on WhatsApp ↗"}
+          </ContactAction>
         </div>
         <div>
           <Clock size={21} strokeWidth={1.3} />
@@ -401,7 +458,6 @@ export function Home() {
           <div className="image-tag">
             <small>THE HEART OF OUR TABLE</small>Simply good chicken.
           </div>
-          <div className="photo-note">Illustrative food photography · AI-generated</div>
         </div>
       </div>
       <div className="ritual-bar">
@@ -430,9 +486,7 @@ export function Home() {
             <DishCard key={item.id} item={item} />
           ))}
         </div>
-        <div className="photo-note">
-          Illustrative menu concepts · prices and availability awaiting owner confirmation.
-        </div>
+        <div className="photo-note">Prices and availability are confirmed by the cafe.</div>
       </section>
       <section className="story-band">
         <div className="container section story-grid">
@@ -442,9 +496,6 @@ export function Home() {
               alt="A sunlit breakfast table with tea and fresh juice"
               className="story-photo"
             />
-            <div className="photo-note">
-              An illustrative table setting, not a photograph of the cafe.
-            </div>
           </div>
           <div className="story-copy">
             <Eyebrow>More than a meal</Eyebrow>
@@ -473,15 +524,19 @@ export function Home() {
   );
 }
 export function ConfigurationNotice({ order = false }: { order?: boolean }) {
-  if (!order && validKenyanPhone(business.whatsapp)) return null;
+  if (validKenyanPhone(business.whatsapp)) {
+    if (!order || menu.every((i) => i.price !== null)) return null;
+    return (
+      <div className="notice">
+        Add your dishes and send the request on WhatsApp. The cafe confirms prices and availability
+        before your order is final.
+      </div>
+    );
+  }
   return (
     <div className="notice">
-      {order
-        ? "Menu items are proposed concepts. Prices and availability need owner approval. "
-        : " "}
-      {business.whatsapp ? "" : "The cafe’s WhatsApp number is not configured. "}Sending is disabled
-      until {order ? "prices and contact details are" : "the WhatsApp number is"} confirmed. Nothing
-      has been submitted.
+      The cafe’s WhatsApp number is not configured. Sending is disabled until it is confirmed.
+      Nothing has been submitted.
     </div>
   );
 }
@@ -500,6 +555,7 @@ export function CategoryNav({
         <Link
           to={to}
           search={c === "All" ? {} : { category: c }}
+          resetScroll={false}
           className={`filter ${category === c ? "active" : ""}`}
           key={c}
           aria-current={category === c ? "page" : undefined}
@@ -521,7 +577,7 @@ export function MenuPage({ category = "All" }: { category?: string }) {
       <div className="page-content">
         <div className="notice">
           Menu draft for owner approval. All prices, ingredients, dietary notes and availability
-          require confirmation. Images are illustrative, not actual dish photographs.
+          require confirmation.
         </div>
         <CategoryNav category={category} to="/menu" />
         <div className="dish-grid menu-grid">
@@ -541,11 +597,9 @@ export function MenuPage({ category = "All" }: { category?: string }) {
   );
 }
 export function OrderPage({ category = "All" }: { category?: string }) {
-  const [basket, setBasket] = useState<Record<string, number>>({});
+  const { basket, change, remove } = useBasket();
   const [fulfilment, setFulfilment] = useState("Pickup");
   const [error, setError] = useState("");
-  const change = (id: string, delta: number) =>
-    setBasket((prev) => ({ ...prev, [id]: Math.max(0, (prev[id] ?? 0) + delta) }));
   const active = menu.filter((i) => (basket[i.id] ?? 0) > 0);
   const total = basketTotal(menu, basket);
   return (
@@ -574,17 +628,11 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                     <p>{i.description}</p>
                     <span className="price">{priceLabel(i.price)}</span>
                   </div>
-                  <button
-                    className="add-btn"
-                    aria-label={`Add ${i.name}`}
-                    onClick={() => change(i.id, 1)}
-                  >
-                    <Plus size={17} />
-                  </button>
+                  <AddToBasket item={i} />
                 </article>
               ))}
           </div>
-          <aside className="basket">
+          <aside className="basket" id="basket">
             <h2>Your basket</h2>
             <div aria-live="polite">
               {!active.length ? (
@@ -601,11 +649,11 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                       <button aria-label={`Increase ${i.name}`} onClick={() => change(i.id, 1)}>
                         <Plus size={12} />
                       </button>
-                      <span>{priceLabel(i.price)}</span>
+                      <span>{i.price === null ? "Price to confirm" : priceLabel(i.price)}</span>
                       <button
                         className="remove"
                         aria-label={`Remove ${i.name}`}
-                        onClick={() => setBasket((prev) => ({ ...prev, [i.id]: 0 }))}
+                        onClick={() => remove(i.id)}
                       >
                         <Trash2 size={14} />
                       </button>
@@ -616,7 +664,7 @@ export function OrderPage({ category = "All" }: { category?: string }) {
             </div>
             <div className="total">
               <span>Food total</span>
-              <span>{total === null ? "Awaiting prices" : priceLabel(total)}</span>
+              <span>{total === null ? "Confirmed by the cafe" : priceLabel(total)}</span>
             </div>
             <form
               className="form-stack"
@@ -630,7 +678,7 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                 }
                 if (!canSendOrder(menu, basket)) return;
                 setError("");
-                const message = `Order request\n${active.map((i) => `${basket[i.id]} × ${i.name} — ${priceLabel(i.price)}`).join("\n")}\nFood total: ${priceLabel(total)}\n${fulfilment}\nName: ${data.get("name")}\nPhone: ${phone}\nDelivery address: ${data.get("address") ?? "N/A"}\nInstructions: ${data.get("instructions")}\nPlease confirm availability, delivery fee and payment arrangements.`;
+                const message = `Order request\n${active.map((i) => `${basket[i.id]} × ${i.name} — ${i.price === null ? "price to be confirmed" : priceLabel(i.price)}`).join("\n")}\nFood total: ${total === null ? "to be confirmed" : priceLabel(total)}\n${fulfilment}\nName: ${data.get("name")}\nPhone: ${phone}\nDelivery address: ${data.get("address") ?? "N/A"}\nInstructions: ${data.get("instructions")}\nPlease confirm prices, availability, delivery fee and payment arrangements.`;
                 window.open(
                   whatsappUrl(business.whatsapp, message),
                   "_blank",
@@ -823,7 +871,6 @@ export function ReservationPage() {
       <div className="page-content form-layout">
         <div>
           <FoodPhoto image="breakfast" alt="A warm, sunlit table setting" className="story-photo" />
-          <div className="photo-note">Illustrative table setting · not the actual cafe.</div>
           <h2>We look forward to welcoming you.</h2>
           <p>
             All reservation times are in East Africa Time (UTC+3). Opening hours:{" "}
@@ -910,7 +957,6 @@ export function SignaturePage() {
           <article className="editorial-row" key={i.id}>
             <div className="editorial-image">
               {i.image && <FoodPhoto image={i.image} alt={i.name} />}
-              <div className="photo-note">AI-generated illustrative dish photography.</div>
             </div>
             <div>
               <Eyebrow>Signature 0{index + 1}</Eyebrow>
@@ -920,9 +966,7 @@ export function SignaturePage() {
               <span className="dietary">
                 {i.dietary} · {i.spice}
               </span>
-              <Link to="/order" className="btn">
-                Add to your meal <ArrowRight size={14} />
-              </Link>
+              <AddToBasket item={i} />
             </div>
           </article>
         ))}
@@ -955,7 +999,6 @@ export function BreakfastPage() {
             <Link to="/order" className="btn">
               Plan your breakfast <ArrowRight size={14} />
             </Link>
-            <div className="photo-note">Illustrative breakfast photography · AI-generated.</div>
           </div>
         </div>
         <div className="dish-grid">
@@ -1045,7 +1088,7 @@ export function GalleryPage({ category = "All" }: { category?: string }) {
       <Intro
         label="A taste of Freehold"
         title="Good moments, in the making."
-        description="An illustrative food collection while we prepare the cafe’s real photo story. All images shown are AI-generated, not photographs of the actual restaurant."
+        description="Golden chicken, comforting plates and slow breakfasts. A little inspiration for your next meal."
       />
       <div className="page-content">
         <CategoryNav category={category} to="/gallery" gallery />
@@ -1065,11 +1108,15 @@ export function GalleryPage({ category = "All" }: { category?: string }) {
           </div>
         ) : (
           <div className="notice">
-            {category === "Space"
-              ? "Interior, exterior and restaurant table photographs"
-              : "Real event photographs"}{" "}
-            are awaiting the owner’s upload. No generated space or customer photographs are
-            presented as real.
+            <p>
+              {category === "Space"
+                ? "Photographs of our space are on the way. Until then, come and see it for yourself."
+                : "Photographs from our events are on the way. Planning a gathering of your own?"}
+            </p>
+            <Link to={category === "Space" ? "/reserve" : "/events"} className="text-link">
+              {category === "Space" ? "Reserve a table" : "Ask about an event"}{" "}
+              <ArrowRight size={14} />
+            </Link>
           </div>
         )}
         <Dialog
@@ -1088,9 +1135,7 @@ export function GalleryPage({ category = "All" }: { category?: string }) {
             }}
           >
             <DialogTitle>{active?.title}</DialogTitle>
-            <DialogDescription>
-              AI-generated illustrative food image. Use the arrows to browse or Escape to close.
-            </DialogDescription>
+            <DialogDescription>Use the arrows to browse or Escape to close.</DialogDescription>
             {active && (
               <FoodPhoto image={active.image} alt={active.title} className="max-h-[65vh]" />
             )}
@@ -1183,7 +1228,9 @@ export function ContactPage() {
               <br />
               Nakuru, Kenya
             </p>
-            <ContactAction kind="directions">Get directions ↗</ContactAction>
+            <ContactAction kind="directions">
+              {business.directionsUrl ? "Get directions ↗" : "Ask for directions on WhatsApp ↗"}
+            </ContactAction>
           </div>
           <div>
             <Eyebrow>Opening hours</Eyebrow>
@@ -1228,16 +1275,12 @@ export function ContactPage() {
             <div className="map-placeholder">
               <MapPin size={35} strokeWidth={1} />
               <h3>Nakuru, Kenya</h3>
-              <p>
-                Exact map location awaiting [ADDRESS].
-                <br />
-                We won’t point you to an unverified location.
-              </p>
+              <p>Message us and we’ll share our location and directions.</p>
             </div>
           )}
           <div className="notice mt-6">
             {business.phone && business.whatsapp
-              ? "Call or message the cafe using the links above. Directions await a verified address."
+              ? "Call or message the cafe using the links above. Message us for directions."
               : "Phone, WhatsApp and directions links stay disabled until the real details are provided."}
           </div>
         </div>
@@ -1248,7 +1291,7 @@ export function ContactPage() {
 const faqs = [
   [
     "How do I order?",
-    "Add dishes to your basket and request your order on WhatsApp. Sending remains disabled until the cafe’s number and all prices are confirmed. The cafe must confirm your order.",
+    "Add dishes to your basket and request your order on WhatsApp. The cafe confirms prices and availability, and your order is final only once they reply.",
   ],
   [
     "Do you offer delivery?",
