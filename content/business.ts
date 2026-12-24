@@ -19,7 +19,7 @@ export type MenuItem = {
   description: string;
   category: string;
   price: number | null;
-  image?: "roast" | "fried" | "grilled" | "breakfast" | "chapati" | "mukimo";
+  image?: "roast" | "fried" | "grilled" | "breakfast" | "chapati" | "mukimo" | "kienyeji";
   dietary: string;
   spice: string;
 };
@@ -59,7 +59,7 @@ export const menu: MenuItem[] = [
     description: "A quarter chicken served with ugali.",
     category: "Chicken",
     price: 400,
-    image: "grilled",
+    image: "kienyeji",
     dietary: "Ingredients awaiting confirmation",
     spice: "Spice level to be confirmed",
   },
