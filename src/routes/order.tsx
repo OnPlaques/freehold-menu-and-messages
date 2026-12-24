@@ -9,13 +9,13 @@ export const Route = createFileRoute("/order")({
       {
         name: "description",
         content:
-          "Order Online at Freehold Chicken Cafe in Nakuru. Prices and business details awaiting confirmation.",
+          "Build a basket from Freehold’s chicken dishes, snacks and drinks, then send your order request on WhatsApp.",
       },
       { property: "og:title", content: "Order Online | Freehold Chicken Cafe" },
       {
         property: "og:description",
         content:
-          "Order Online at Freehold Chicken Cafe in Nakuru. Prices and business details awaiting confirmation.",
+          "Build a basket from Freehold’s chicken dishes, snacks and drinks, then send your order request on WhatsApp.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,6 +25,6 @@ export const Route = createFileRoute("/order")({
 });
 function Page() {
   const { category } = Route.useSearch();
-  const allowed = ["All", "Chicken", "Meals", "Sides", "Breakfast", "Drinks"];
+  const allowed = ["All", "Chicken", "Snacks", "Drinks"];
   return <OrderPage category={category && allowed.includes(category) ? category : "All"} />;
 }

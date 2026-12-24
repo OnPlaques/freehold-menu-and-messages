@@ -1,7 +1,8 @@
 # Owner information required before launch
+
 - Full address, verified map embed and directions link, parking details.
 - Opening hours and breakfast service times.
-- Confirmed menu, all KSh prices, serving sizes, descriptions and availability.
+- Clear photo of the main-dishes page with the six missing chicken prices; confirm serving sizes, ingredients and availability.
 - Ingredient, allergen, dietary and spice details. No halal status asserted.
 - Pickup arrangements, delivery areas and fees, payment arrangements.
 - Reservation availability and business-approved time restrictions.

@@ -33,5 +33,5 @@ export function whatsappUrl(phone: string, message: string) {
   return `https://wa.me/${normal}?text=${encodeURIComponent(message)}`;
 }
 export function priceLabel(value: number | null) {
-  return value === null ? "KSh [PRICE]" : `KSh ${value.toLocaleString("en-KE")}`;
+  return value === null ? "Price to be confirmed" : `KSh ${value.toLocaleString("en-KE")}`;
 }

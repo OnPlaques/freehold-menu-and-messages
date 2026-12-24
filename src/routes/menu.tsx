@@ -9,13 +9,13 @@ export const Route = createFileRoute("/menu")({
       {
         name: "description",
         content:
-          "Our Menu at Freehold Chicken Cafe in Nakuru. Prices and business details awaiting confirmation.",
+          "Explore Freehold’s chicken dishes, snacks and drinks, with visible prices in Kenyan shillings.",
       },
       { property: "og:title", content: "Our Menu | Freehold Chicken Cafe" },
       {
         property: "og:description",
         content:
-          "Our Menu at Freehold Chicken Cafe in Nakuru. Prices and business details awaiting confirmation.",
+          "Explore Freehold’s chicken dishes, snacks and drinks, with visible prices in Kenyan shillings.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -25,6 +25,6 @@ export const Route = createFileRoute("/menu")({
 });
 function Page() {
   const { category } = Route.useSearch();
-  const allowed = ["All", "Chicken", "Meals", "Sides", "Breakfast", "Drinks"];
+  const allowed = ["All", "Chicken", "Snacks", "Drinks"];
   return <MenuPage category={category && allowed.includes(category) ? category : "All"} />;
 }

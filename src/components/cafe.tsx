@@ -226,7 +226,7 @@ export function Footer() {
               <div className="footer-links">
                 <Link to="/menu">Our Menu</Link>
                 <Link to="/signature">Signature Chicken</Link>
-                <Link to="/breakfast">Breakfast & Drinks</Link>
+                <Link to="/breakfast">Snacks & Drinks</Link>
                 <Link to="/story">Our Story</Link>
                 <Link to="/gallery">Gallery</Link>
                 <Link to="/journal">Journal</Link>
@@ -486,7 +486,9 @@ export function Home() {
             <DishCard key={item.id} item={item} />
           ))}
         </div>
-        <div className="photo-note">Prices and availability are confirmed by the cafe.</div>
+        <div className="photo-note">
+          Prices are in Kenyan shillings. Availability is confirmed by the cafe.
+        </div>
       </section>
       <section className="story-band">
         <div className="container section story-grid">
@@ -528,8 +530,8 @@ export function ConfigurationNotice({ order = false }: { order?: boolean }) {
     if (!order || menu.every((i) => i.price !== null)) return null;
     return (
       <div className="notice">
-        Add your dishes and send the request on WhatsApp. The cafe confirms prices and availability
-        before your order is final.
+        Add your dishes and send the request on WhatsApp. The cafe confirms any unlisted prices and
+        availability before your order is final.
       </div>
     );
   }
@@ -572,12 +574,12 @@ export function MenuPage({ category = "All" }: { category?: string }) {
       <Intro
         label="Fresh from our table"
         title="Something for every appetite."
-        description="Chicken at the heart. Comfort on the side. Explore our proposed menu, from an unhurried breakfast to a meal made for sharing."
+        description="Explore our kuku dishes, snacks and hot and cold drinks. Prices are in Kenyan shillings; availability is confirmed by the cafe."
       />
       <div className="page-content">
         <div className="notice">
-          Menu draft for owner approval. All prices, ingredients, dietary notes and availability
-          require confirmation.
+          Prices shown come from the owner’s menu photo. Items without a visible price are confirmed
+          on WhatsApp. Ingredients, dietary notes and availability still require confirmation.
         </div>
         <CategoryNav category={category} to="/menu" />
         <div className="dish-grid menu-grid">
@@ -678,7 +680,7 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                 }
                 if (!canSendOrder(menu, basket)) return;
                 setError("");
-                const message = `Order request\n${active.map((i) => `${basket[i.id]} × ${i.name} — ${i.price === null ? "price to be confirmed" : priceLabel(i.price)}`).join("\n")}\nFood total: ${total === null ? "to be confirmed" : priceLabel(total)}\n${fulfilment}\nName: ${data.get("name")}\nPhone: ${phone}\nDelivery address: ${data.get("address") ?? "N/A"}\nInstructions: ${data.get("instructions")}\nPlease confirm prices, availability, delivery fee and payment arrangements.`;
+                const message = `Order request\n${active.map((i) => `${basket[i.id]} × ${i.name} — ${i.price === null ? "price to be confirmed" : priceLabel(i.price)}`).join("\n")}\nFood total: ${total === null ? "to be confirmed" : priceLabel(total)}\n${fulfilment}\nName: ${data.get("name")}\nPhone: ${phone}\nDelivery address: ${data.get("address") ?? "N/A"}\nInstructions: ${data.get("instructions")}\nPlease confirm any unlisted prices, availability, delivery fee and payment arrangements.`;
                 window.open(
                   whatsappUrl(business.whatsapp, message),
                   "_blank",
@@ -950,7 +952,7 @@ export function SignaturePage() {
       <Intro
         label="The heart of our menu"
         title="Chicken. Beautifully uncomplicated."
-        description="Three proposed signature plates, each with its own character. Dish details, prices and availability await confirmation from the cafe."
+        description="Quarter and half kuku, served plain or with ugali. Prices not shown on the supplied menu are confirmed by the cafe."
       />
       <div className="page-content">
         {menu.slice(0, 3).map((i, index) => (
@@ -978,9 +980,9 @@ export function BreakfastPage() {
   return (
     <div className="container">
       <Intro
-        label="Slow mornings & small pleasures"
-        title="Start well. Stay a little."
-        description="Breakfast, a warm cup of tea or something refreshing. Make time for the little pleasures."
+        label="Hot drinks & light bites"
+        title="A warm cup. A little something."
+        description="Tea, kahawa, chocolate, cold drinks and snacks. Serving times and availability are confirmed by the cafe."
       />
       <div className="page-content">
         <div className="editorial-row">
@@ -993,17 +995,17 @@ export function BreakfastPage() {
               at your own pace.
             </h2>
             <p>
-              Explore our breakfast and drinks concepts below. The cafe will confirm the final
-              dishes, ingredients, prices and serving times.
+              Choose from the snacks and drinks below. The cafe will confirm ingredients, serving
+              times and availability.
             </p>
             <Link to="/order" className="btn">
-              Plan your breakfast <ArrowRight size={14} />
+              Choose snacks & drinks <ArrowRight size={14} />
             </Link>
           </div>
         </div>
         <div className="dish-grid">
           {menu
-            .filter((i) => ["Breakfast", "Drinks"].includes(i.category))
+            .filter((i) => ["Snacks", "Drinks"].includes(i.category))
             .map((i) => (
               <DishCard key={i.id} item={i} />
             ))}
@@ -1198,7 +1200,7 @@ export function ArticlePage({ article }: { article: (typeof articles)[number] })
         </div>
         <p>{article.body}</p>
         <h2>Make a moment of it.</h2>
-        <p>Explore the proposed Freehold menu and find a little inspiration for your next meal.</p>
+        <p>Explore the Freehold menu and find a little inspiration for your next meal.</p>
         <Link to="/menu" className="text-link">
           Explore the menu <ArrowRight size={15} />
         </Link>
@@ -1307,7 +1309,7 @@ const faqs = [
   ],
   [
     "Is the menu final?",
-    "Not yet. The dishes and descriptions are proposed menu concepts. Prices, ingredients, spice levels and availability await owner approval.",
+    "The dishes and visible prices come from the owner’s menu photo. Missing prices, ingredients, spice levels and availability still require confirmation.",
   ],
   [
     "Can you accommodate allergies?",

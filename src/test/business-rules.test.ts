@@ -14,6 +14,30 @@ describe("Owner service rules", () => {
     expect(business.whatsapp).toBe("0720978986");
     expect(whatsappUrl(business.whatsapp, "Hello")).toBe("https://wa.me/254720978986?text=Hello");
   });
+  it("matches every item and visible price in the owner’s menu photo", () => {
+    expect(Object.fromEntries(menu.map((item) => [item.id, item.price]))).toEqual({
+      "quarter-kuku-plain": null,
+      "half-kuku-plain": null,
+      "quarter-kuku-ugali": null,
+      "quarter-kuku-chapati": null,
+      "quarter-kuku-mokimo": null,
+      "kuku-full": null,
+      chapati: 40,
+      "one-egg": 35,
+      "spanish-omelette": 100,
+      bandika: 50,
+      tea: 40,
+      chocolate: 50,
+      kahawa: 50,
+      "milk-glass": 70,
+      "soda-300": 50,
+      "club-soda-500": 70,
+      delmonte: 300,
+      afia: 70,
+      "water-500": 40,
+      "water-1l": 70,
+    });
+  });
   it("accepts the three Kenyan phone formats", () => {
     expect(validKenyanPhone("0712345678")).toBe(true);
     expect(validKenyanPhone("0112345678")).toBe(true);
@@ -30,21 +54,17 @@ describe("Owner service rules", () => {
     expect(validReservation("2026-12-25", "18:00", now)).toBe(true);
   });
   it("never invents an order total from missing prices", () => {
-    expect(basketTotal(menu, { roast: 2 })).toBeNull();
+    expect(basketTotal(menu, { "kuku-full": 2 })).toBeNull();
     expect(basketTotal(menu, {})).toBe(0);
   });
-  it("calculates quantity totals for confirmed prices", () => {
-    expect(
-      basketTotal(
-        menu.map((i) => ({ ...i, price: 300 })),
-        { roast: 2, fried: 1 },
-      ),
-    ).toBe(900);
+  it("calculates quantity totals using the supplied prices", () => {
+    expect(basketTotal(menu, { tea: 2, chapati: 1 })).toBe(120);
+    expect(basketTotal(menu, { delmonte: 1, "one-egg": 2 })).toBe(370);
   });
   it("lets a filled basket be sent for the cafe to confirm prices", () => {
-    expect(canSendOrder(menu, { roast: 1 })).toBe(true);
+    expect(canSendOrder(menu, { tea: 1 })).toBe(true);
     expect(canSendOrder(menu, {})).toBe(false);
-    expect(canSendOrder(menu, { roast: 0 })).toBe(false);
+    expect(canSendOrder(menu, { tea: 0 })).toBe(false);
   });
   it("encodes WhatsApp requests without implying confirmation", () =>
     expect(whatsappUrl("0712345678", "Request: 2 × chicken")).toBe(

@@ -6,12 +6,14 @@ export const Route = createFileRoute("/signature")({
       { title: "Signature Chicken | Freehold Chicken Cafe" },
       {
         name: "description",
-        content: "Explore three proposed signature chicken plates and suggested pairings.",
+        content:
+          "Explore Freehold’s kuku dishes, including quarter and half chicken and plates served with ugali.",
       },
       { property: "og:title", content: "Signature Chicken | Freehold Chicken Cafe" },
       {
         property: "og:description",
-        content: "Explore three proposed signature chicken plates and suggested pairings.",
+        content:
+          "Explore Freehold’s kuku dishes, including quarter and half chicken and plates served with ugali.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
