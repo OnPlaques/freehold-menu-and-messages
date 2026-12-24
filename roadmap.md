@@ -8,3 +8,5 @@
 Completed: all requested pages, ordering and enquiry interfaces, URL-based filters, gallery lightbox, mobile navigation, browser checks at 360/768/1024/1440px and production build. All seven main dishes and the photographed drinks and snacks now have owner-supplied prices.
 
 Uploaded food photos are assigned to Chicken Ugali (first Kienyeji photo, showing ugali), Chapati (second) and Chicken Mukimo (third), keeping existing dish names and prices.
+
+Replaced the generic fried chicken, grilled chicken and breakfast images with reference-matched professional WebP photography; the owner-supplied dish photos remain in use.

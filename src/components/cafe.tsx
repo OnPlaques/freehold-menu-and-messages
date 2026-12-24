@@ -44,9 +44,9 @@ import {
   whatsappUrl,
 } from "../../content/rules";
 import roast from "@/assets/roast.asset.json";
-import fried from "@/assets/fried.asset.json";
-import grilled from "@/assets/grilled.asset.json";
-import breakfast from "@/assets/breakfast.asset.json";
+import fried from "@/assets/fried-professional.asset.json";
+import grilled from "@/assets/grilled-professional.asset.json";
+import breakfast from "@/assets/breakfast-professional.asset.json";
 import chapati from "@/assets/chapati.asset.json";
 import mukimo from "@/assets/mukimo-chicken.asset.json";
 import kienyeji from "@/assets/kienyeji-chicken.asset.json";
