@@ -1,15 +1,19 @@
-# Freehold photography briefs
+# Freehold photography requirements
 
-The whole roasted chicken photograph is the primary visual reference. Every composition uses realistic professional food photography: warm natural light, cream/ivory ceramics and linen, soft shadows, honest textures and natural imperfections. Prefer actual owner or suitable stock photographs. Generated images must not look artificial and must never be presented as actual cafe, staff or customer photographs. If no suitable image exists, use a clearly identified placeholder.
+Use only genuine owner-supplied or suitable high-quality stock photographs. Do not generate replacement images or display previously generated food images. The latest chicken screenshot is a quality reference, not a menu replacement: its close crop must not be repeated.
 
-1. Whole roasted chicken — 4:5. The supplied whole roast photograph is the primary visual reference; keep it whole, not sliced.
-2. Kuku plain — 4:3. Natural fried or roasted chicken portions on ivory ceramics, with the roast reference’s lighting and textures.
-3. Kuku ugali — 4:3. Chicken and ugali clearly separated on an ivory plate; use the owner-supplied kienyeji photo for the existing dish.
-4. Kuku chapati and kuku mokimo — 4:3. Actual dish photographs required; do not substitute invented ingredients or garnishes.
-5. Chapati, egg, Spanish omelette and bandika — 4:3. Actual snack photographs required.
-6. Breakfast, tea and juice — 4:3. Use the professional breakfast photograph with chapati, egg, tea and fresh orange juice; no fake steam.
-7. Soda, Delmonte, Afia and mineral water — 4:3. Actual products and serving sizes required; do not imply flavours not listed on the menu.
-8. Restaurant table — 3:2. Use a real cafe photograph, linen, place settings and warm window light.
-9. Interior — 3:2. Real restaurant, clear spatial context, no fabricated facilities. Owner photo required.
-10. Exterior — 3:2. Real entrance and signage, recognisable street context. Owner photo required.
-11. Chef preparing food — 4:3. Actual chef and real preparation process, consent secured. Owner photo required.
+## Current genuine photographs
+
+- Chicken Ugali: owner’s Kienyeji chicken photograph, showing chicken with ugali, greens and kachumbari.
+- Chapati: owner’s photograph of stacked chapatis.
+- Chicken Mukimo: owner’s photograph of chicken with mukimo.
+
+Preserve each photograph’s full composition and natural proportions with centred contain fitting. No zoom on hover, image filters or simulated food. An original crop cannot be recovered; future photographs should include the complete dish with space around the plate.
+
+## Photographs still needed
+
+Matching photos of quarter, half, three-quarter and full plain chicken; chicken with chapati; egg, Spanish omelette and Bandika; tea, chocolate, kahawa, milk, and the named cold drinks with their actual serving sizes. These dishes use consistent, clearly identified photo placeholders until suitable photographs are supplied.
+
+## Presentation
+
+Spacious, consistent 4:3 card frames, ivory backgrounds, subtle borders, clear dish names, neat prices and clean spacing. No saturation, contrast, brightness filters, stretching or tight cropping. Reuse genuine food photographs only in general editorial sections where the caption matches the dish. Gallery shows the three genuine photographs only. Reservation page stays image-free. Never fabricate restaurant, team or premises photography.

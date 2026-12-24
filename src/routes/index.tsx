@@ -15,8 +15,8 @@ export const Route = createFileRoute("/")({
         content: "Good chicken, quietly done well. A warm welcome in Nakuru.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: photos.roast },
-      { name: "twitter:image", content: photos.roast },
+      { property: "og:image", content: photos.kienyeji },
+      { name: "twitter:image", content: photos.kienyeji },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     scripts: [

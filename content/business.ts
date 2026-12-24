@@ -18,7 +18,7 @@ export type MenuItem = {
   description: string;
   category: string;
   price: number | null;
-  image?: "roast" | "fried" | "grilled" | "breakfast" | "chapati" | "mukimo" | "kienyeji";
+  image?: "chapati" | "mukimo" | "kienyeji";
   dietary: string;
   spice: string;
 };
@@ -29,7 +29,6 @@ export const menu: MenuItem[] = [
     description: "A quarter chicken, served plain.",
     category: "Chicken",
     price: 350,
-    image: "fried",
     dietary: "Ingredients awaiting confirmation",
     spice: "Spice level to be confirmed",
   },
@@ -39,7 +38,6 @@ export const menu: MenuItem[] = [
     description: "A half chicken, served plain.",
     category: "Chicken",
     price: 700,
-    image: "roast",
     dietary: "Ingredients awaiting confirmation",
     spice: "Spice level to be confirmed",
   },
@@ -133,7 +131,6 @@ export const menu: MenuItem[] = [
     description: "A hot cup of tea.",
     category: "Drinks",
     price: 40,
-    image: "breakfast",
     dietary: "Ingredients awaiting confirmation",
     spice: "Not applicable",
   },

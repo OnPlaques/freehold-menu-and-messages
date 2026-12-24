@@ -43,18 +43,10 @@ import {
   canSendOrder,
   whatsappUrl,
 } from "../../content/rules";
-import roast from "@/assets/roast.asset.json";
-import fried from "@/assets/fried-professional.asset.json";
-import grilled from "@/assets/grilled-professional.asset.json";
-import breakfast from "@/assets/breakfast-professional.asset.json";
 import chapati from "@/assets/chapati.asset.json";
 import mukimo from "@/assets/mukimo-chicken.asset.json";
 import kienyeji from "@/assets/kienyeji-chicken.asset.json";
 export const photos = {
-  roast: roast.url,
-  fried: fried.url,
-  grilled: grilled.url,
-  breakfast: breakfast.url,
   chapati: chapati.url,
   mukimo: mukimo.url,
   kienyeji: kienyeji.url,
@@ -355,29 +347,9 @@ export function FoodPhoto({
     <img
       src={photos[image]}
       alt={alt}
-      className={className}
-      width={
-        image === "kienyeji"
-          ? 736
-          : image === "chapati"
-            ? 720
-            : image === "mukimo"
-              ? 736
-              : image === "roast"
-                ? 960
-                : 1200
-      }
-      height={
-        image === "kienyeji"
-          ? 736
-          : image === "chapati"
-            ? 922
-            : image === "mukimo"
-              ? 981
-              : image === "roast"
-                ? 1200
-                : 900
-      }
+      className={`food-photo ${className}`}
+      width={image === "chapati" ? 720 : 736}
+      height={image === "kienyeji" ? 736 : image === "chapati" ? 922 : 981}
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
     />
@@ -386,8 +358,8 @@ export function FoodPhoto({
 export function Placeholder({ label }: { label: string }) {
   return (
     <div className="illustration">
-      <Coffee size={32} strokeWidth={1} />
-      <span>{label} · photo coming soon</span>
+      <span className="placeholder-label">{label}</span>
+      <span className="placeholder-caption">Photo coming soon</span>
     </div>
   );
 }
@@ -478,14 +450,11 @@ export function Home() {
         </div>
         <div className="hero-image-wrap">
           <FoodPhoto
-            image="roast"
-            alt="Golden whole roast chicken with rosemary and roasted potatoes"
+            image="kienyeji"
+            alt="Chicken with ugali, greens and kachumbari"
             priority
             className="hero-image"
           />
-          <div className="image-tag">
-            <small>THE HEART OF OUR TABLE</small>Simply good chicken.
-          </div>
         </div>
       </div>
       <div className="ritual-bar">
@@ -521,11 +490,7 @@ export function Home() {
       <section className="story-band">
         <div className="container section story-grid">
           <div>
-            <FoodPhoto
-              image="breakfast"
-              alt="A sunlit breakfast table with tea and fresh juice"
-              className="story-photo"
-            />
+            <FoodPhoto image="chapati" alt="Golden chapatis on a plate" className="story-photo" />
           </div>
           <div className="story-copy">
             <Eyebrow>More than a meal</Eyebrow>
@@ -924,7 +889,7 @@ export function StoryPage() {
       />
       <div className="page-content">
         <div className="editorial-row">
-          <FoodPhoto image="roast" alt="A golden roast chicken to share" />
+          <FoodPhoto image="mukimo" alt="Chicken served with mukimo" />
           <div>
             <Eyebrow>Our philosophy</Eyebrow>
             <h2>
@@ -985,7 +950,11 @@ export function SignaturePage() {
         {menu.slice(0, 3).map((i, index) => (
           <article className="editorial-row" key={i.id}>
             <div className="editorial-image">
-              {i.image && <FoodPhoto image={i.image} alt={i.name} />}
+              {i.image ? (
+                <FoodPhoto image={i.image} alt={i.name} />
+              ) : (
+                <Placeholder label={i.name} />
+              )}
             </div>
             <div>
               <Eyebrow>Signature 0{index + 1}</Eyebrow>
@@ -1013,7 +982,7 @@ export function BreakfastPage() {
       />
       <div className="page-content">
         <div className="editorial-row">
-          <FoodPhoto image="breakfast" alt="Breakfast with tea and fresh orange juice" />
+          <FoodPhoto image="chapati" alt="Golden chapatis on a plate" />
           <div>
             <Eyebrow>A gentler start</Eyebrow>
             <h2>
@@ -1104,10 +1073,9 @@ export function GatheringsPage({ kind }: { kind: "event" | "catering" }) {
   );
 }
 const galleryPhotos = [
-  { image: "roast" as const, title: "Golden roast chicken" },
-  { image: "fried" as const, title: "Crispy fried chicken" },
-  { image: "grilled" as const, title: "A comforting Kenyan plate" },
-  { image: "breakfast" as const, title: "Breakfast in the morning light" },
+  { image: "kienyeji" as const, title: "Chicken with ugali" },
+  { image: "chapati" as const, title: "Chapati" },
+  { image: "mukimo" as const, title: "Chicken with mukimo" },
 ];
 export function GalleryPage({ category = "All" }: { category?: string }) {
   const [index, setIndex] = useState<number | null>(null);
