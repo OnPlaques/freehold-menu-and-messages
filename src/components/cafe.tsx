@@ -14,6 +14,7 @@ import {
   Trash2,
   Clock,
   Coffee,
+  MessageCircle,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
@@ -175,9 +176,13 @@ export function Header() {
 export function ContactAction({
   kind,
   children,
+  className,
+  label,
 }: {
   kind: "call" | "directions" | "whatsapp";
   children: ReactNode;
+  className?: string;
+  label?: string;
 }) {
   const href =
     kind === "call"
@@ -196,13 +201,24 @@ export function ContactAction({
           ? whatsappUrl(business.whatsapp, "Hello Freehold Chicken Cafe!")
           : "";
   return href ? (
-    <a href={href} target={kind === "call" ? undefined : "_blank"} rel="noopener noreferrer">
+    <a
+      href={href}
+      className={className}
+      aria-label={label}
+      title={label}
+      target={kind === "call" ? undefined : "_blank"}
+      rel="noopener noreferrer"
+    >
       {children}
     </a>
   ) : (
     <button
       disabled
-      title={`${kind === "directions" ? "Address" : "Phone number"} awaiting owner confirmation`}
+      className={className}
+      aria-label={label}
+      title={
+        label || `${kind === "directions" ? "Address" : "Phone number"} awaiting owner confirmation`
+      }
     >
       {children}
     </button>
@@ -246,11 +262,14 @@ export function Footer() {
               <h4>Find us</h4>
               <div className="footer-links">
                 <span>Nakuru, Kenya</span>
-                <span>{business.address || "[ADDRESS]"}</span>
                 <span>{business.hours || "[OPENING HOURS]"}</span>
                 <span>{business.phone || "[PHONE]"}</span>
-                <ContactAction kind="whatsapp">
-                  WhatsApp — {business.whatsapp || "[PHONE]"}
+                <ContactAction
+                  kind="whatsapp"
+                  className="whatsapp-icon"
+                  label="Message Freehold on WhatsApp"
+                >
+                  <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
                 </ContactAction>
                 <Link to="/contact">Visit & Contact</Link>
                 {business.socials.length ? (
@@ -403,11 +422,7 @@ export function Visit() {
         <div>
           <Clock size={21} strokeWidth={1.3} />
           <h4>Come on over</h4>
-          <p>
-            {business.hours || "[OPENING HOURS]"}
-            <br />
-            Hours awaiting confirmation.
-          </p>
+          <p>{business.hours || "[OPENING HOURS]"}</p>
           <Link to="/reserve" className="text-link">
             Reserve a table <ArrowRight size={14} />
           </Link>
@@ -1243,13 +1258,21 @@ export function ContactPage() {
             <p>
               Phone: {business.phone || "[PHONE]"}
               <br />
-              WhatsApp: {business.whatsapp || "[PHONE]"}
+              <span className="whatsapp-contact">
+                WhatsApp:
+                <ContactAction
+                  kind="whatsapp"
+                  className="whatsapp-icon"
+                  label="Message Freehold on WhatsApp"
+                >
+                  <MessageCircle size={18} strokeWidth={1.5} aria-hidden="true" />
+                </ContactAction>
+              </span>
               <br />
               Email: {business.email || "[EMAIL]"}
             </p>
             <ContactAction kind="call">Call the cafe</ContactAction>
             <br />
-            <ContactAction kind="whatsapp">Message on WhatsApp</ContactAction>
             {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
           </div>
           <div>

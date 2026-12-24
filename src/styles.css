@@ -529,6 +529,21 @@ label textarea {
   font-size: 11px;
   opacity: 0.8;
 }
+.whatsapp-contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.whatsapp-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  vertical-align: middle;
+}
 .footer-bottom {
   border-top: 1px solid color-mix(in srgb, var(--soft-ivory) 15%, transparent);
   padding-top: 20px;

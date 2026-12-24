@@ -5,7 +5,7 @@ export const business = {
   whatsapp: "0720978986",
   address: "0° 18′ 49″ S, 36° 3′ 52″ E",
   email: "",
-  hours: "",
+  hours: "8:00 AM – 10:00 PM",
   parking: "",
   mapUrl: "https://www.google.com/maps?q=-0.3136,36.06441&z=17&output=embed",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=-0.3136%2C36.06441",
