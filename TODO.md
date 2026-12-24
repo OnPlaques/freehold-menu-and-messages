@@ -2,7 +2,7 @@
 
 - Street address (optional) and parking details. Exact coordinates, map embed and directions link are configured.
 - Breakfast service times, if offered. Opening hours are set to 8:00 AM–10:00 PM.
-- Six chicken prices remain unconfirmed because the only menu photo crops them out; confirm serving sizes, ingredients and availability.
+- Confirm serving details, ingredients and availability. All seven chicken prices are supplied.
 - Ingredient, allergen, dietary and spice details. No halal status asserted.
 - Pickup arrangements, delivery areas and fees, payment arrangements.
 - Reservation availability and business-approved time restrictions.

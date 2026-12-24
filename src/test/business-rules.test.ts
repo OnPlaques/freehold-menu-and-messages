@@ -14,14 +14,15 @@ describe("Owner service rules", () => {
     expect(business.whatsapp).toBe("0720978986");
     expect(whatsappUrl(business.whatsapp, "Hello")).toBe("https://wa.me/254720978986?text=Hello");
   });
-  it("matches every item and visible price in the owner’s menu photo", () => {
+  it("matches the owner’s photographed menu and directly supplied chicken prices", () => {
     expect(Object.fromEntries(menu.map((item) => [item.id, item.price]))).toEqual({
-      "quarter-kuku-plain": null,
-      "half-kuku-plain": null,
-      "quarter-kuku-ugali": null,
-      "quarter-kuku-chapati": null,
-      "quarter-kuku-mokimo": null,
-      "kuku-full": null,
+      "quarter-kuku-plain": 350,
+      "half-kuku-plain": 700,
+      "three-quarter-kuku-plain": 900,
+      "quarter-kuku-ugali": 400,
+      "quarter-kuku-chapati": 390,
+      "quarter-kuku-mokimo": 430,
+      "kuku-full": 1400,
       chapati: 40,
       "one-egg": 35,
       "spanish-omelette": 100,
@@ -54,8 +55,23 @@ describe("Owner service rules", () => {
     expect(validReservation("2026-12-25", "18:00", now)).toBe(true);
   });
   it("never invents an order total from missing prices", () => {
-    expect(basketTotal(menu, { "kuku-full": 2 })).toBeNull();
+    expect(
+      basketTotal(
+        menu.map((item) => ({ ...item, price: null })),
+        { "kuku-full": 2 },
+      ),
+    ).toBeNull();
     expect(basketTotal(menu, {})).toBe(0);
+  });
+  it("calculates chicken totals using the owner’s supplied prices", () => {
+    expect(basketTotal(menu, { "kuku-full": 2 })).toBe(2800);
+    expect(
+      basketTotal(menu, {
+        "quarter-kuku-plain": 2,
+        "three-quarter-kuku-plain": 1,
+        "quarter-kuku-mokimo": 1,
+      }),
+    ).toBe(2030);
   });
   it("calculates quantity totals using the supplied prices", () => {
     expect(basketTotal(menu, { tea: 2, chapati: 1 })).toBe(120);

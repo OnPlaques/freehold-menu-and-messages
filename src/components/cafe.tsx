@@ -589,8 +589,8 @@ export function MenuPage({ category = "All" }: { category?: string }) {
       />
       <div className="page-content">
         <div className="notice">
-          Prices shown come from the owner’s menu photo. Items without a visible price are confirmed
-          on WhatsApp. Ingredients, dietary notes and availability still require confirmation.
+          Prices are supplied by the cafe and shown in Kenyan shillings. Ingredients, dietary notes
+          and availability still require confirmation.
         </div>
         <CategoryNav category={category} to="/menu" />
         <div className="dish-grid menu-grid">
@@ -963,7 +963,7 @@ export function SignaturePage() {
       <Intro
         label="The heart of our menu"
         title="Chicken. Beautifully uncomplicated."
-        description="Quarter and half kuku, served plain or with ugali. Prices not shown on the supplied menu are confirmed by the cafe."
+        description="Quarter, half, three-quarter and full chicken, plus quarter chicken with mukimo, chapati or ugali. Prices are in Kenyan shillings."
       />
       <div className="page-content">
         {menu.slice(0, 3).map((i, index) => (
@@ -1328,7 +1328,7 @@ const faqs = [
   ],
   [
     "Is the menu final?",
-    "The dishes and visible prices come from the owner’s menu photo. Missing prices, ingredients, spice levels and availability still require confirmation.",
+    "The dishes and prices are supplied by the cafe. Ingredients, spice levels and availability still require confirmation.",
   ],
   [
     "Can you accommodate allergies?",
