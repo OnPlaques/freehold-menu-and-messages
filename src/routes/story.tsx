@@ -6,12 +6,14 @@ export const Route = createFileRoute("/story")({
       { title: "Our Story | Freehold Chicken Cafe" },
       {
         name: "description",
-        content: "A warm, chicken-focused cafe in Nakuru. Discover the values behind Freehold.",
+        content:
+          "Family-run in Nakuru since 2001, beginning as Afraha Chicken and becoming Freehold Chicken Cafe in 2005. Discover our story.",
       },
       { property: "og:title", content: "Our Story | Freehold Chicken Cafe" },
       {
         property: "og:description",
-        content: "A warm, chicken-focused cafe in Nakuru. Discover the values behind Freehold.",
+        content:
+          "Family-run in Nakuru since 2001, beginning as Afraha Chicken and becoming Freehold Chicken Cafe in 2005. Discover our story.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

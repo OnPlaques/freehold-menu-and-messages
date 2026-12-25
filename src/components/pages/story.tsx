@@ -1,4 +1,5 @@
 import { Eyebrow, Intro } from "@/components/cafe";
+import { business } from "../../../content/business";
 
 export function StoryPage() {
   return (
@@ -9,6 +10,16 @@ export function StoryPage() {
         description="Freehold Chicken Cafe is a chicken-focused cafe and eatery in Nakuru, Kenya. Not a place to stay overnight — a place to enjoy a meal and make yourself at home."
       />
       <div className="page-content">
+        <div className="editorial-row">
+          <div>
+            <Eyebrow>Our beginnings</Eyebrow>
+            <h2>A family story, since 2001.</h2>
+          </div>
+          <div>
+            <p>{business.history}</p>
+            <p>{business.heritage}</p>
+          </div>
+        </div>
         <div className="editorial-row">
           <div>
             <Eyebrow>Our philosophy</Eyebrow>

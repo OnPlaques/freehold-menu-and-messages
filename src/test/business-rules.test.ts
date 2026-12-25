@@ -10,6 +10,9 @@ import {
 } from "../../content/rules";
 import { menu, business } from "../../content/business";
 describe("Owner service rules", () => {
+  it("uses the owner’s updated opening hours", () => {
+    expect(business.hours).toBe("7:30 AM – 9:00 PM");
+  });
   it("uses the owner’s number for calls and WhatsApp", () => {
     expect(business.phone).toBe("0720978986");
     expect(business.whatsapp).toBe("0720978986");

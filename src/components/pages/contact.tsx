@@ -49,11 +49,19 @@ export function ContactPage() {
                 </ContactAction>
               </span>
             </p>
-            {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
+            {business.email && (
+              <a className="text-link contact-link" href={`mailto:${business.email}`}>
+                {business.email}
+              </a>
+            )}
           </div>
           <div>
             <Eyebrow>Parking</Eyebrow>
             <p>{business.parking || "Please ask the cafe about parking before you visit."}</p>
+          </div>
+          <div>
+            <Eyebrow>Delivery</Eyebrow>
+            <p>{business.delivery} Please ask the cafe about fees and arrangements.</p>
           </div>
           <Link to="/reserve" className="btn">
             Request a table <ArrowRight size={14} />

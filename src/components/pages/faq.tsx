@@ -1,5 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { Intro } from "@/components/cafe";
+import { business } from "../../../content/business";
 
 const faqs = [
   [
@@ -8,7 +9,7 @@ const faqs = [
   ],
   [
     "Do you offer delivery?",
-    "The ordering form supports a delivery request. Delivery areas, fees and availability must be confirmed directly by the cafe.",
+    `${business.delivery} Request delivery through the order form; fees and arrangements are confirmed directly by the cafe.`,
   ],
   [
     "How do I pay?",

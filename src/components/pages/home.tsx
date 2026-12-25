@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Utensils, Leaf, Heart } from "lucide-react";
 import { Eyebrow, FoodPhoto, DishCard, Visit } from "@/components/cafe";
-import { menu } from "../../../content/business";
+import { business, menu } from "../../../content/business";
 
 export function Home() {
   return (
@@ -87,15 +87,8 @@ export function Home() {
             </h2>
           </div>
           <div className="story-copy">
-            <p>
-              A place to gather, catch up and enjoy the simple pleasure of a well-made meal.
-              Freehold Chicken Cafe is a chicken-focused eatery in Nakuru, with a warm welcome at
-              the heart of its identity.
-            </p>
-            <p>
-              For the everyday lunch, the unhurried morning and the table shared with people who
-              matter.
-            </p>
+            <p>{business.history}</p>
+            <p>{business.heritage}</p>
             <Link to="/story" className="text-link">
               Get to know Freehold <ArrowRight size={15} />
             </Link>

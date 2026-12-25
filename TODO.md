@@ -1,13 +1,12 @@
 # Owner information required before launch
 
-- Street address (optional) and parking details. Exact coordinates, map embed and directions link are configured.
-- Breakfast service times, if offered. Opening hours are set to 8:00 AM–10:00 PM.
+- Street address (optional). Exact coordinates, map embed and directions link are configured; ample parking is confirmed.
+- Breakfast service times, if offered. Opening hours are confirmed as 7:30 AM–9:00 PM.
 - Confirm serving details, ingredients and availability. All seven chicken prices are supplied.
 - Ingredient, allergen, dietary and spice details. No halal status asserted.
-- Pickup arrangements, delivery areas and fees, payment arrangements.
+- Pickup arrangements, delivery fees and payment arrangements. Delivery within Nakuru town is confirmed.
 - Reservation availability and business-approved time restrictions.
 - Event capacities, facilities and conditions; catering package contents, prices and minimum numbers.
-- Owner email address and approved origin/team story (both are left off the site until supplied).
 - Actual photographs of the dishes still without one, plus space, team and events. Only the three genuine owner photos are used.
 - Approve or replace the three sample journal drafts; keep drafts out of indexing.
 - Review privacy notice under Kenya’s Data Protection Act 2019, confirm retention, lawful basis and data-rights contact.

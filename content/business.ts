@@ -4,9 +4,14 @@ export const business = {
   phone: "0720978986",
   whatsapp: "0720978986",
   address: "0° 18′ 49″ S, 36° 3′ 52″ E",
-  email: "",
-  hours: "8:00 AM – 10:00 PM",
-  parking: "",
+  email: "freeholdchickencafe@gmail.com",
+  hours: "7:30 AM – 9:00 PM",
+  parking: "Ample parking available.",
+  delivery: "Delivery within Nakuru town is available.",
+  history:
+    "Our story began in 2001 as Afraha Chicken, founded by the late Paul Maina. In 2005, we rebranded as Freehold Chicken Cafe. Today, we remain a family business, run by Nelius Maina.",
+  heritage:
+    "Known for kienyeji delicacies in Nakuru town, we bring together familiar flavours, affordable prices and welcoming service.",
   mapUrl: "https://www.google.com/maps?q=-0.3136,36.06441&z=17&output=embed",
   directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=-0.3136%2C36.06441",
   siteUrl: "",

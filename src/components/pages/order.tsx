@@ -3,7 +3,7 @@ import { ArrowRight, Plus, Minus, Trash2 } from "lucide-react";
 import { AddToBasket, Intro, FoodPhoto, ConfigurationNotice, CategoryNav } from "@/components/cafe";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { useBasket } from "@/hooks/use-basket";
-import { menu } from "../../../content/business";
+import { business, menu } from "../../../content/business";
 import { priceLabel, basketTotal, validKenyanPhone, canSendOrder } from "../../../content/rules";
 
 export function OrderPage({ category = "All" }: { category?: string }) {
@@ -17,7 +17,7 @@ export function OrderPage({ category = "All" }: { category?: string }) {
       <Intro
         label="Good food, your way"
         title="Your next good meal."
-        description="Build your basket for pickup or delivery. Your request opens in WhatsApp; the cafe confirms availability, delivery fees and payment arrangements."
+        description={`Build your basket for pickup or delivery. ${business.delivery} Your request opens in WhatsApp; the cafe confirms availability, delivery fees and payment arrangements.`}
       />
       <div className="page-content">
         <ConfigurationNotice order />
@@ -120,7 +120,9 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                 <label>
                   Delivery address
                   <input name="address" required />
-                  <span className="dietary">Delivery area and fees are confirmed by the cafe.</span>
+                  <span className="dietary">
+                    {business.delivery} Fees and arrangements are confirmed by the cafe.
+                  </span>
                 </label>
               )}
               <label>

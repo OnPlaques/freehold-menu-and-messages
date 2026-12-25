@@ -249,6 +249,7 @@ export function Footer() {
                 <span>Nakuru, Kenya</span>
                 <span>{business.hours}</span>
                 <ContactAction kind="call">{business.phone}</ContactAction>
+                {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
                 <ContactAction
                   kind="whatsapp"
                   className="whatsapp-icon"
