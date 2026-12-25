@@ -1,12 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Utensils, Leaf, Heart } from "lucide-react";
-import { Eyebrow, FoodPhoto, DishCard, Visit } from "@/components/cafe";
+import { Eyebrow, DishCard, Visit } from "@/components/cafe";
 import { business, menu } from "../../../content/business";
 
 export function Home() {
   return (
     <>
-      <div className="container hero">
+      <div className="container hero hero-text-only">
         <div className="hero-copy">
           <Eyebrow>A warm welcome to Freehold</Eyebrow>
           <h1>
@@ -34,14 +34,6 @@ export function Home() {
               <Utensils size={13} /> Dine in · Take away
             </span>
           </div>
-        </div>
-        <div className="hero-image-wrap">
-          <FoodPhoto
-            image="kienyeji"
-            alt="Chicken with ugali and kachumbari on a yellow plate"
-            priority
-            className="hero-image"
-          />
         </div>
       </div>
       <div className="ritual-bar">
