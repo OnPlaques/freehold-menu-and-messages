@@ -516,26 +516,26 @@ label button[role="combobox"] {
 }
 
 /* ---------- Phone menu and quick actions ---------- */
-.mobile-menu-panel,
-:has(+ .mobile-menu-panel) {
-  animation: none !important;
+.mobile-menu-overlay {
+  background: rgb(42 31 24 / 0.28);
+  animation: none;
 }
-:has(+ .mobile-menu-panel) {
-  background: rgb(42 31 24 / 0.28) !important;
-}
-.mobile-menu-panel > button:last-child {
+.mobile-menu-close {
+  position: absolute;
   top: 8px;
   right: 8px;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
+  border: 0;
   border-radius: 10px;
-  opacity: 1;
+  background: transparent;
+  color: var(--cream);
+  cursor: pointer;
 }
-.mobile-menu-panel > button:last-child svg {
-  width: 18px;
-  height: 18px;
+.mobile-menu-close:hover {
+  background: rgb(250 244 233 / 0.14);
 }
 
 /* ---------- Home ---------- */
@@ -1320,19 +1320,18 @@ label button[role="combobox"] {
   --muted-foreground: #f3dfce;
   --primary: var(--cream);
   --focus: var(--cream);
-  inset: 68px 12px auto auto !important;
-  translate: none !important;
-  transform: none !important;
-  width: 210px !important;
-  max-width: calc(100vw - 24px) !important;
+  position: fixed;
+  top: 68px;
+  right: 12px;
+  z-index: 50;
+  width: 196px;
+  max-width: calc(100vw - 24px);
   height: auto;
   max-height: calc(100dvh - 84px);
-  align-content: start;
   overflow-y: auto;
-  gap: 0 !important;
-  padding: 10px 14px 14px !important;
+  padding: 10px 14px 14px;
   border: 1px solid rgb(250 244 233 / 0.16);
-  border-radius: 16px !important;
+  border-radius: 16px;
   background: var(--terracotta);
   color: var(--cream);
   box-shadow: var(--shadow-raised);
@@ -1340,16 +1339,16 @@ label button[role="combobox"] {
 .mobile-menu-links {
   display: flex;
   flex-direction: column;
-  padding-top: 26px;
+  padding-top: 24px;
 }
 .mobile-menu-links a {
   display: flex;
   align-items: center;
-  min-height: 38px;
-  padding: 6px 2px;
+  min-height: 36px;
+  padding: 5px 2px;
   border-bottom: 1px solid rgb(250 244 233 / 0.18);
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1rem;
   line-height: 1.2;
   color: var(--cream);
 }
@@ -1358,15 +1357,15 @@ label button[role="combobox"] {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-height: 40px;
+  min-height: 38px;
   margin-top: 10px;
-  padding: 8px 14px;
+  padding: 8px 12px;
   border: 0;
   border-radius: 10px;
   background: var(--gold);
   color: var(--espresso);
   font-family: var(--font-body);
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   font-weight: 700;
 }
 .mobile-menu-links a:active {

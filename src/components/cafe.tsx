@@ -1,9 +1,12 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, MapPin, ShoppingBag, Plus, Minus, Clock } from "lucide-react";
+import { ArrowRight, MapPin, ShoppingBag, Plus, Minus, Clock, X } from "lucide-react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
 import {
   Dialog,
-  DialogContent,
+  DialogClose,
+  DialogOverlay,
+  DialogPortal,
   DialogTitle,
   DialogDescription,
   DialogTrigger,
@@ -151,22 +154,28 @@ export function Header() {
                   </svg>
                 </button>
               </DialogTrigger>
-              <DialogContent className="mobile-menu-panel">
-                <DialogTitle className="sr-only">Navigation menu</DialogTitle>
-                <DialogDescription className="sr-only">
-                  Good chicken. Warm company. Welcome to Freehold.
-                </DialogDescription>
-                <nav className="mobile-menu-links" aria-label="Mobile navigation">
-                  {routeNames.map(([name, to]) => (
-                    <Link key={to} to={to} onClick={() => setOpen(false)}>
-                      {name}
+              <DialogPortal>
+                <DialogOverlay className="mobile-menu-overlay" />
+                <DialogPrimitive.Content className="mobile-menu-panel">
+                  <DialogTitle className="sr-only">Navigation menu</DialogTitle>
+                  <DialogDescription className="sr-only">
+                    Good chicken. Warm company. Welcome to Freehold.
+                  </DialogDescription>
+                  <DialogClose className="mobile-menu-close" aria-label="Close navigation">
+                    <X size={18} />
+                  </DialogClose>
+                  <nav className="mobile-menu-links" aria-label="Mobile navigation">
+                    {routeNames.map(([name, to]) => (
+                      <Link key={to} to={to} onClick={() => setOpen(false)}>
+                        {name}
+                      </Link>
+                    ))}
+                    <Link to="/order" onClick={() => setOpen(false)}>
+                      Order Now <ArrowRight size={16} />
                     </Link>
-                  ))}
-                  <Link to="/order" onClick={() => setOpen(false)}>
-                    Order Now <ArrowRight size={17} />
-                  </Link>
-                </nav>
-              </DialogContent>
+                  </nav>
+                </DialogPrimitive.Content>
+              </DialogPortal>
             </Dialog>
           </div>
           {ready && (
