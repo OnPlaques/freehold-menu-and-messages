@@ -152,10 +152,8 @@ export function Header() {
                 </button>
               </DialogTrigger>
               <DialogContent className="mobile-menu-panel">
-                <DialogTitle>
-                  <Wordmark onClick={() => setOpen(false)} />
-                </DialogTitle>
-                <DialogDescription>
+                <DialogTitle className="sr-only">Navigation menu</DialogTitle>
+                <DialogDescription className="sr-only">
                   Good chicken. Warm company. Welcome to Freehold.
                 </DialogDescription>
                 <nav className="mobile-menu-links" aria-label="Mobile navigation">
