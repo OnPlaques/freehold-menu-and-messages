@@ -636,6 +636,13 @@ label textarea {
 .page-content {
   padding: 0 0 96px;
 }
+.story-content {
+  padding-top: clamp(35px, 5vw, 65px);
+}
+.story-title {
+  font-size: clamp(40px, 4.5vw, 58px);
+  margin: 20px 0;
+}
 .notice {
   border: 1px solid var(--border);
   background: var(--card);

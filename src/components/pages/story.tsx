@@ -1,23 +1,19 @@
-import { Eyebrow, Intro } from "@/components/cafe";
-import { business } from "../../../content/business";
+import { Eyebrow } from "@/components/cafe";
+import { story } from "../../../content/business";
 
 export function StoryPage() {
   return (
     <div className="container">
-      <Intro
-        label="The Freehold spirit"
-        title="A place for good food. And good company."
-        description="Freehold Chicken Cafe is a chicken-focused cafe and eatery in Nakuru, Kenya. Not a place to stay overnight — a place to enjoy a meal and make yourself at home."
-      />
-      <div className="page-content">
+      <div className="page-content story-content">
         <div className="editorial-row">
           <div>
             <Eyebrow>Our beginnings</Eyebrow>
-            <h2>A family story, since 2001.</h2>
+            <h1 className="story-title">A family story, since 2001.</h1>
           </div>
           <div>
-            <p>{business.history}</p>
-            <p>{business.heritage}</p>
+            {story.beginnings.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
           </div>
         </div>
         <div className="editorial-row">
@@ -30,17 +26,20 @@ export function StoryPage() {
             </h2>
           </div>
           <div>
-            <p>
-              Our brand is centred on comforting chicken dishes and a warm, unhurried restaurant
-              experience. These are the values we want every visit to express.
-            </p>
+            <p>{story.philosophy}</p>
           </div>
         </div>
         <div className="values">
           {[
-            ["Quality", "Care in the details, from the first impression to the last bite."],
-            ["Comfort", "A calm, welcoming place to enjoy familiar flavours."],
-            ["Connection", "A table worth sharing with the people who matter."],
+            [
+              "Quality",
+              "Thoughtful preparation and attentive service, from the first welcome to the last bite.",
+            ],
+            ["Comfort", "Familiar flavours and a warm welcome that make you feel at home."],
+            [
+              "Connection",
+              "Good food shared with the people who matter, and time to enjoy it together.",
+            ],
           ].map(([title, text]) => (
             <div key={title}>
               <Eyebrow>What we value</Eyebrow>

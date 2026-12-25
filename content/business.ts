@@ -17,6 +17,14 @@ export const business = {
   siteUrl: "",
 };
 export const categories = ["All", "Chicken", "Snacks", "Drinks"] as const;
+export const story = {
+  beginnings: [
+    "Our story began in 2001, when the late Paul Maina founded Afraha Chicken in Nakuru. In 2005, the business became Freehold Chicken Cafe, the name we proudly carry today.",
+    "Now run by Nelius Maina, Freehold remains a family business. Known for our kienyeji delicacies, we offer familiar Kenyan flavours, affordable meals and welcoming service in the heart of Nakuru town.",
+  ],
+  philosophy:
+    "We believe a good meal should be simple, satisfying and served with care. From our chicken dishes to the welcome at your table, we want every visit to feel comfortable and unhurried — a chance to enjoy good food and good company.",
+};
 export type MenuItem = {
   id: string;
   name: string;
