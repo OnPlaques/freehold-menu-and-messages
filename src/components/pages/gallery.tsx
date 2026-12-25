@@ -8,6 +8,7 @@ const galleryPhotos = [
   { image: "kienyeji" as const, title: "Chicken with ugali" },
   { image: "chapati" as const, title: "Chapati" },
   { image: "mukimo" as const, title: "Chicken with mukimo" },
+  { image: "plainChicken" as const, title: "½ Chicken Plain" },
 ];
 export function GalleryPage({ category = "All" }: { category?: string }) {
   const [index, setIndex] = useState<number | null>(null);
@@ -17,7 +18,7 @@ export function GalleryPage({ category = "All" }: { category?: string }) {
       <Intro
         label="A taste of Freehold"
         title="Good moments, in the making."
-        description="Chicken with ugali, chapati and chicken with mukimo. A little inspiration for your next meal."
+        description="Chicken, ugali, chapati and mukimo. A little inspiration for your next meal."
       />
       <div className="page-content">
         <CategoryNav category={category} to="/gallery" gallery />
@@ -66,7 +67,7 @@ export function GalleryPage({ category = "All" }: { category?: string }) {
             <DialogTitle>{active?.title}</DialogTitle>
             <DialogDescription>Use the arrows to browse or Escape to close.</DialogDescription>
             {active && (
-              <FoodPhoto image={active.image} alt={active.title} className="max-h-[65vh]" />
+              <FoodPhoto image={active.image} alt={active.title} className="gallery-lightbox-image" />
             )}
             <div className="flex justify-between">
               <button

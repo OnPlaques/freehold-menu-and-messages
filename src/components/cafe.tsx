@@ -23,15 +23,18 @@ import { business, menu, categories, type MenuItem } from "../../content/busines
 import { callUrl, priceLabel, validKenyanPhone, whatsappUrl } from "../../content/rules";
 import chapati from "@/assets/chapati.asset.json";
 import mukimo from "@/assets/chicken-mukimo.asset.json";
-import kienyeji from "@/assets/kienyeji-chicken.asset.json";
+import kienyeji from "@/assets/ugali-yellow-plate.asset.json";
+import plainChicken from "@/assets/chicken-oval-plate.asset.json";
 import chapatiSmall from "@/assets/chapati-400.asset.json";
 import mukimoSmall from "@/assets/chicken-mukimo-400.asset.json";
-import kienyejiSmall from "@/assets/kienyeji-chicken-400.asset.json";
+import kienyejiSmall from "@/assets/ugali-yellow-plate-400.asset.json";
+import plainChickenSmall from "@/assets/chicken-oval-plate-400.asset.json";
 
 const photos = {
   chapati: { src: chapati.url, small: chapatiSmall.url, width: 720, height: 922 },
   mukimo: { src: mukimo.url, small: mukimoSmall.url, width: 736, height: 967 },
-  kienyeji: { src: kienyeji.url, small: kienyejiSmall.url, width: 736, height: 736 },
+  kienyeji: { src: kienyeji.url, small: kienyejiSmall.url, width: 736, height: 920 },
+  plainChicken: { src: plainChicken.url, small: plainChickenSmall.url, width: 736, height: 907 },
 };
 export const routeNames = [
   ["Menu", "/menu"],

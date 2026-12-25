@@ -38,7 +38,7 @@ export function Home() {
         <div className="hero-image-wrap">
           <FoodPhoto
             image="kienyeji"
-            alt="Chicken with ugali, greens and kachumbari"
+            alt="Chicken with ugali and kachumbari on a yellow plate"
             priority
             className="hero-image"
           />

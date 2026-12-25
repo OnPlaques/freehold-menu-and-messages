@@ -23,7 +23,7 @@ export type MenuItem = {
   description: string;
   category: string;
   price: number | null;
-  image?: "chapati" | "mukimo" | "kienyeji";
+  image?: "chapati" | "mukimo" | "kienyeji" | "plainChicken";
   dietary: string;
   spice: string;
 };
@@ -43,6 +43,7 @@ export const menu: MenuItem[] = [
     description: "A half chicken, served plain.",
     category: "Chicken",
     price: 700,
+    image: "plainChicken",
     dietary: "Ingredients awaiting confirmation",
     spice: "Spice level to be confirmed",
   },
