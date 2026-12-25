@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, MapPin, Phone, ShoppingBag, Plus, Minus, Clock } from "lucide-react";
+import { ArrowRight, MapPin, ShoppingBag, Plus, Minus, Clock } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -234,84 +234,62 @@ export function ContactAction({
 }
 export function Footer() {
   return (
-    <>
-      <footer className="footer">
-        <div className="container">
-          <div className="footer-grid">
-            <div>
-              <Wordmark />
-              <p>
-                Good chicken, quietly done well.
-                <br />A place for good food and warm company in Nakuru, Kenya.
-              </p>
-            </div>
-            <div>
-              <h4>Explore</h4>
-              <div className="footer-links">
-                <Link to="/menu">Our Menu</Link>
-                <Link to="/signature">Signature Chicken</Link>
-                <Link to="/breakfast">Snacks & Drinks</Link>
-                <Link to="/story">Our Story</Link>
-                <Link to="/gallery">Gallery</Link>
-                <Link to="/journal">Journal</Link>
-              </div>
-            </div>
-            <div>
-              <h4>Make yourself at home</h4>
-              <div className="footer-links">
-                <Link to="/order">Order Online</Link>
-                <Link to="/reserve">Reserve a Table</Link>
-                <Link to="/events">Events & Private Dining</Link>
-                <Link to="/catering">Catering</Link>
-                <Link to="/faq">FAQs</Link>
-              </div>
-            </div>
-            <div>
-              <h4>Find us</h4>
-              <div className="footer-links">
-                <span>Nakuru, Kenya</span>
-                <span>{business.hours}</span>
-                <ContactAction kind="call">{business.phone}</ContactAction>
-                {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
-                <ContactAction
-                  kind="whatsapp"
-                  className="whatsapp-icon"
-                  label="Message Freehold on WhatsApp"
-                >
-                  <WhatsAppIcon />
-                </ContactAction>
-                <Link to="/contact">Visit & Contact</Link>
-              </div>
+    <footer className="footer">
+      <div className="container">
+        <div className="footer-grid">
+          <div>
+            <Wordmark />
+            <p>
+              Good chicken, quietly done well.
+              <br />A place for good food and warm company in Nakuru, Kenya.
+            </p>
+          </div>
+          <div>
+            <h4>Explore</h4>
+            <div className="footer-links">
+              <Link to="/menu">Our Menu</Link>
+              <Link to="/signature">Signature Chicken</Link>
+              <Link to="/breakfast">Snacks & Drinks</Link>
+              <Link to="/story">Our Story</Link>
+              <Link to="/gallery">Gallery</Link>
+              <Link to="/journal">Journal</Link>
             </div>
           </div>
-          <div className="footer-bottom">
-            <span>© {new Date().getFullYear()} Freehold Chicken Cafe. All rights reserved.</span>
-            <Link to="/privacy">Privacy notice</Link>
-            <span>Made for good moments.</span>
+          <div>
+            <h4>Make yourself at home</h4>
+            <div className="footer-links">
+              <Link to="/order">Order Online</Link>
+              <Link to="/reserve">Reserve a Table</Link>
+              <Link to="/events">Events & Private Dining</Link>
+              <Link to="/catering">Catering</Link>
+              <Link to="/faq">FAQs</Link>
+            </div>
+          </div>
+          <div>
+            <h4>Find us</h4>
+            <div className="footer-links">
+              <span>Nakuru, Kenya</span>
+              <span>{business.hours}</span>
+              <ContactAction kind="call">{business.phone}</ContactAction>
+              {business.email && <a href={`mailto:${business.email}`}>{business.email}</a>}
+              <ContactAction
+                kind="whatsapp"
+                className="whatsapp-icon"
+                label="Message Freehold on WhatsApp"
+              >
+                <WhatsAppIcon />
+              </ContactAction>
+              <Link to="/contact">Visit & Contact</Link>
+            </div>
           </div>
         </div>
-      </footer>
-      <nav className="mobile-bottom" aria-label="Quick actions">
-        <MobileOrderLink />
-        <ContactAction kind="call">
-          <Phone size={18} />
-          Call
-        </ContactAction>
-        <ContactAction kind="directions">
-          <MapPin size={18} />
-          Directions
-        </ContactAction>
-      </nav>
-    </>
-  );
-}
-function MobileOrderLink() {
-  const { count } = useBasket();
-  return (
-    <Link to="/order" {...(count > 0 ? { hash: "my-plate" } : {})}>
-      <ShoppingBag size={18} />
-      {count > 0 ? `My Plate (${count})` : "Order"}
-    </Link>
+        <div className="footer-bottom">
+          <span>© {new Date().getFullYear()} Freehold Chicken Cafe. All rights reserved.</span>
+          <Link to="/privacy">Privacy notice</Link>
+          <span>Made for good moments.</span>
+        </div>
+      </div>
+    </footer>
   );
 }
 export function Layout({ children }: { children: ReactNode }) {

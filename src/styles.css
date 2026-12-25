@@ -112,7 +112,6 @@ html {
 }
 body {
   margin: 0;
-  padding-bottom: 68px;
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
@@ -537,45 +536,6 @@ label button[role="combobox"] {
 .mobile-menu-panel > button:last-child svg {
   width: 20px;
   height: 20px;
-}
-.mobile-bottom {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 35;
-  display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr;
-  height: calc(68px + env(safe-area-inset-bottom));
-  padding-bottom: env(safe-area-inset-bottom);
-  background: var(--card);
-  border-top: 1px solid var(--border);
-  box-shadow: 0 -8px 24px -14px rgb(74 43 22 / 0.3);
-}
-.mobile-bottom a,
-.mobile-bottom button {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  border: 0;
-  background: transparent;
-  color: var(--foreground);
-  font-size: 0.875rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-.mobile-bottom a:first-child {
-  background: var(--gold);
-  color: var(--espresso);
-}
-.mobile-bottom a:active {
-  background: var(--secondary);
-}
-.mobile-bottom a:first-child:active {
-  background: var(--gold-deep);
-}
-.mobile-bottom a:focus-visible {
-  outline-offset: -4px;
 }
 
 /* ---------- Home ---------- */
@@ -1430,11 +1390,7 @@ label button[role="combobox"] {
     --gutter: 32px;
     --grid-gap: 24px;
   }
-  body {
-    padding-bottom: 0;
-  }
-  .mobile-toggle,
-  .mobile-bottom {
+  .mobile-toggle {
     display: none;
   }
   .header-inner {
