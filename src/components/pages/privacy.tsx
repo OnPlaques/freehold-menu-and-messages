@@ -17,7 +17,7 @@ export function PrivacyPage() {
         <p>
           Ordering and enquiry forms ask for your name, phone number, order or event details, and
           sometimes a delivery address. Do not include sensitive information. Form entries and your
-          basket stay in the open page; this website does not save submissions to a database or
+          plate stay in the open page; this website does not save submissions to a database or
           browser storage.
         </p>
         <h2>WhatsApp requests</h2>

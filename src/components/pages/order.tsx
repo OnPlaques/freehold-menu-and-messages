@@ -17,7 +17,7 @@ export function OrderPage({ category = "All" }: { category?: string }) {
       <Intro
         label="Good food, your way"
         title="Your next good meal."
-        description={`Build your basket for pickup or delivery. ${business.delivery} Your request opens in WhatsApp; the cafe confirms availability, delivery fees and payment arrangements.`}
+        description={`Build your plate for pickup or delivery. ${business.delivery} Your request opens in WhatsApp; the cafe confirms availability, delivery fees and payment arrangements.`}
       />
       <div className="page-content">
         <ConfigurationNotice order />
@@ -38,11 +38,11 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                 </article>
               ))}
           </div>
-          <aside className="basket" id="basket">
-            <h2>Your basket</h2>
+          <aside className="basket" id="my-plate">
+            <h2>My Plate</h2>
             <div aria-live="polite">
               {!active.length ? (
-                <p>Your basket is empty. Add something delicious.</p>
+                <p>Your plate is empty. Add something delicious.</p>
               ) : (
                 active.map((i) => (
                   <div className="basket-line" key={i.id}>

@@ -9,13 +9,13 @@ export const Route = createFileRoute("/order")({
       {
         name: "description",
         content:
-          "Build a basket from Freehold’s chicken dishes, snacks and drinks, then send your order request on WhatsApp.",
+          "Build your plate from Freehold’s chicken dishes, snacks and drinks, then send your order request on WhatsApp.",
       },
       { property: "og:title", content: "Order Online | Freehold Chicken Cafe" },
       {
         property: "og:description",
         content:
-          "Build a basket from Freehold’s chicken dishes, snacks and drinks, then send your order request on WhatsApp.",
+          "Build your plate from Freehold’s chicken dishes, snacks and drinks, then send your order request on WhatsApp.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },

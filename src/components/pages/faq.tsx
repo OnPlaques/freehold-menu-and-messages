@@ -5,7 +5,7 @@ import { business } from "../../../content/business";
 const faqs = [
   [
     "How do I order?",
-    "Add dishes to your basket and request your order on WhatsApp. The cafe confirms prices and availability, and your order is final only once they reply.",
+    "Add dishes to My Plate and request your order on WhatsApp. The cafe confirms prices and availability, and your order is final only once they reply.",
   ],
   [
     "Do you offer delivery?",

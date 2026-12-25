@@ -1,15 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import {
-  ArrowRight,
-  MapPin,
-  Phone,
-  ShoppingBag,
-  Plus,
-  Minus,
-  Clock,
-  Menu as MenuIcon,
-} from "lucide-react";
+import { ArrowRight, MapPin, Phone, ShoppingBag, Plus, Minus, Clock } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -61,9 +52,10 @@ function BasketLink() {
   return (
     <Link
       to="/order"
-      hash="basket"
+      hash="my-plate"
       className="basket-link"
-      aria-label={`View basket, ${count} ${count === 1 ? "item" : "items"}`}
+      aria-label={`View My Plate, ${count} ${count === 1 ? "item" : "items"}`}
+      title="My Plate"
     >
       <ShoppingBag size={20} strokeWidth={1.5} />
       {count > 0 && <span className="basket-count">{count}</span>}
@@ -91,10 +83,10 @@ export function AddToBasket({ item }: { item: MenuItem }) {
       )}
       <button
         className={quantity > 0 ? "add-btn" : "add-btn add-btn-label"}
-        aria-label={`Add ${item.name} to basket`}
+        aria-label={`Add ${item.name} to My Plate`}
         onClick={() => change(item.id, 1)}
       >
-        {quantity === 0 && <span>Add to basket</span>}
+        {quantity === 0 && <span>Add to My Plate</span>}
         <Plus size={15} />
       </button>
     </div>
@@ -128,7 +120,35 @@ export function Header() {
             <Dialog open={open} onOpenChange={setOpen}>
               <DialogTrigger asChild>
                 <button className="mobile-toggle" aria-label="Open navigation">
-                  <MenuIcon size={23} />
+                  <svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true">
+                    <line
+                      x1="3"
+                      y1="6"
+                      x2="19"
+                      y2="6"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="7"
+                      y1="11"
+                      x2="19"
+                      y2="11"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                    <line
+                      x1="3"
+                      y1="16"
+                      x2="15"
+                      y2="16"
+                      stroke="currentColor"
+                      strokeWidth="2.2"
+                      strokeLinecap="round"
+                    />
+                  </svg>
                 </button>
               </DialogTrigger>
               <DialogContent className="mobile-menu-panel">
@@ -145,7 +165,7 @@ export function Header() {
                     </Link>
                   ))}
                   <Link to="/order" onClick={() => setOpen(false)}>
-                    Order Now <ArrowRight size={20} />
+                    Order Now <ArrowRight size={17} />
                   </Link>
                 </nav>
               </DialogContent>
@@ -288,9 +308,9 @@ export function Footer() {
 function MobileOrderLink() {
   const { count } = useBasket();
   return (
-    <Link to="/order" {...(count > 0 ? { hash: "basket" } : {})}>
+    <Link to="/order" {...(count > 0 ? { hash: "my-plate" } : {})}>
       <ShoppingBag size={18} />
-      {count > 0 ? `View basket (${count})` : "Order"}
+      {count > 0 ? `My Plate (${count})` : "Order"}
     </Link>
   );
 }
