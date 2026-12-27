@@ -4,15 +4,38 @@ import { ArrowRight, ChevronLeft, ChevronRight } from "lucide-react";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Intro, FoodPhoto, CategoryNav } from "@/components/cafe";
 
-const galleryPhotos = [
-  { image: "kienyeji" as const, title: "Chicken with ugali" },
-  { image: "chapati" as const, title: "Chapati" },
-  { image: "mukimo" as const, title: "Chicken with mukimo" },
-  { image: "plainChicken" as const, title: "½ Chicken Plain" },
+type GalleryPhoto = { title: string } & (
+  { image: "kienyeji" | "chapati" | "mukimo" | "plainChicken" } | { src: string }
+);
+const galleryPhotos: GalleryPhoto[] = [
+  { src: "/photos/our-kitchen.webp", title: "Our kitchen" },
+  { image: "kienyeji", title: "Chicken with ugali" },
+  { image: "chapati", title: "Chapati" },
+  { image: "mukimo", title: "Chicken with mukimo" },
+  { image: "plainChicken", title: "½ Chicken Plain" },
 ];
+function Photo({ photo, className }: { photo: GalleryPhoto; className?: string }) {
+  if ("image" in photo)
+    return <FoodPhoto image={photo.image} alt={photo.title} className={className ?? ""} />;
+  return (
+    <img
+      className={className ?? "gallery-own-photo"}
+      src={photo.src}
+      alt={photo.title}
+      width={1200}
+      height={900}
+    />
+  );
+}
 export function GalleryPage({ category = "All" }: { category?: string }) {
   const [index, setIndex] = useState<number | null>(null);
-  const active = index === null ? undefined : galleryPhotos[index];
+  const photos =
+    category === "Space"
+      ? galleryPhotos.filter((p) => "src" in p)
+      : category === "Food"
+        ? galleryPhotos.filter((p) => "image" in p)
+        : galleryPhotos;
+  const active = index === null ? undefined : photos[index];
   return (
     <div className="container">
       <Intro
@@ -22,30 +45,25 @@ export function GalleryPage({ category = "All" }: { category?: string }) {
       />
       <div className="page-content">
         <CategoryNav category={category} to="/gallery" gallery />
-        {["All", "Food"].includes(category) ? (
+        {["All", "Food", "Space"].includes(category) ? (
           <div className="gallery-grid">
-            {galleryPhotos.map((p, i) => (
+            {photos.map((p, i) => (
               <button
                 className="gallery-button"
-                key={p.image}
+                key={p.title}
                 onClick={() => setIndex(i)}
                 aria-label={`View ${p.title}`}
               >
-                <FoodPhoto image={p.image} alt={p.title} />
+                <Photo photo={p} />
                 <span>{p.title}</span>
               </button>
             ))}
           </div>
         ) : (
           <div className="notice">
-            <p>
-              {category === "Space"
-                ? "Photographs of our space are on the way. Until then, come and see it for yourself."
-                : "Photographs from our events are on the way. Planning a gathering of your own?"}
-            </p>
-            <Link to={category === "Space" ? "/reserve" : "/events"} className="text-link">
-              {category === "Space" ? "Reserve a table" : "Ask about an event"}{" "}
-              <ArrowRight size={14} />
+            <p>Photographs from our events are on the way. Planning a gathering of your own?</p>
+            <Link to="/events" className="text-link">
+              Ask about an event <ArrowRight size={14} />
             </Link>
           </div>
         )}
@@ -59,23 +77,19 @@ export function GalleryPage({ category = "All" }: { category?: string }) {
             className="max-w-3xl"
             onKeyDown={(e) => {
               if (index === null) return;
-              if (e.key === "ArrowRight") setIndex((index + 1) % galleryPhotos.length);
-              if (e.key === "ArrowLeft")
-                setIndex((index + galleryPhotos.length - 1) % galleryPhotos.length);
+              if (e.key === "ArrowRight") setIndex((index + 1) % photos.length);
+              if (e.key === "ArrowLeft") setIndex((index + photos.length - 1) % photos.length);
             }}
           >
             <DialogTitle>{active?.title}</DialogTitle>
             <DialogDescription>Use the arrows to browse or Escape to close.</DialogDescription>
-            {active && (
-              <FoodPhoto image={active.image} alt={active.title} className="gallery-lightbox-image" />
-            )}
+            {active && <Photo photo={active} className="gallery-lightbox-image" />}
             <div className="flex justify-between">
               <button
                 className="btn btn-outline"
                 aria-label="Previous image"
                 onClick={() =>
-                  index !== null &&
-                  setIndex((index + galleryPhotos.length - 1) % galleryPhotos.length)
+                  index !== null && setIndex((index + photos.length - 1) % photos.length)
                 }
               >
                 <ChevronLeft size={18} />
@@ -83,7 +97,7 @@ export function GalleryPage({ category = "All" }: { category?: string }) {
               <button
                 className="btn btn-outline"
                 aria-label="Next image"
-                onClick={() => index !== null && setIndex((index + 1) % galleryPhotos.length)}
+                onClick={() => index !== null && setIndex((index + 1) % photos.length)}
               >
                 <ChevronRight size={18} />
               </button>
