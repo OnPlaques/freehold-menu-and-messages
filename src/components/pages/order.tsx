@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "@tanstack/react-router";
 import { ArrowRight, Plus, Minus, Trash2 } from "lucide-react";
 import { AddToBasket, Intro, FoodPhoto, ConfigurationNotice, CategoryNav } from "@/components/cafe";
 import { openWhatsApp } from "@/lib/whatsapp";
@@ -14,7 +15,7 @@ import { priceLabel, basketTotal, validKenyanPhone, canSendOrder } from "../../.
 
 export function OrderPage({ category = "All" }: { category?: string }) {
   const { basket, change, remove } = useBasket();
-  const [fulfilment, setFulfilment] = useState("Pickup");
+  const [fulfilment, setFulfilment] = useState("Takeaway");
   const [error, setError] = useState("");
   const [delivery, setDelivery] = useState<DeliveryDetails>({
     area: "",
@@ -28,7 +29,7 @@ export function OrderPage({ category = "All" }: { category?: string }) {
       <Intro
         label="Good food, your way"
         title="Your next good meal."
-        description={`Build your plate for pickup or delivery. ${business.delivery} Your request opens in WhatsApp; the cafe confirms availability, delivery fees and payment arrangements.`}
+        description={`Build your plate for takeaway or delivery. ${business.delivery} Your request opens in WhatsApp; the cafe confirms availability, delivery fees and payment arrangements.`}
       />
       <div className="page-content">
         <ConfigurationNotice order />
@@ -104,7 +105,7 @@ export function OrderPage({ category = "All" }: { category?: string }) {
               }}
             >
               <div className="choice">
-                {["Pickup", "Delivery"].map((v) => (
+                {["Takeaway", "Delivery"].map((v) => (
                   <label key={v}>
                     <input
                       type="radio"
@@ -120,6 +121,9 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                   </label>
                 ))}
               </div>
+              <Link to="/reserve" className="text-link">
+                Eating in? Book a table
+              </Link>
               <label>
                 Your name
                 <input name="name" required autoComplete="name" />
