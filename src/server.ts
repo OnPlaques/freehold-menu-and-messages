@@ -1,7 +1,12 @@
 import "./lib/error-capture";
 
+import lovableProxy from "../cloudflare-proxy/worker.js";
 import { consumeLastCapturedError } from "./lib/error-capture";
 import { renderErrorPage } from "./lib/error-page";
+
+// Our own Cloudflare address has no Lovable Cloud secret or photo files, so it shows the
+// published Lovable site instead. Booking and photos then work there too.
+const PROXY_HOST = "freehold-menu-and-messages.melvinsingi122.workers.dev";
 
 type ServerEntry = {
   fetch: (request: Request, env: unknown, ctx: unknown) => Promise<Response> | Response;
@@ -50,6 +55,7 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      if (new URL(request.url).hostname === PROXY_HOST) return await lovableProxy.fetch(request);
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       return await normalizeCatastrophicSsrResponse(response);
