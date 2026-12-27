@@ -1,6 +1,6 @@
 // Shows the published Lovable site under the workers.dev address.
-// Set SITE to the published Lovable link, then deploy with: npx wrangler deploy
-const SITE = "https://YOUR-SITE.lovable.app";
+// Deploy with: npx wrangler deploy
+const SITE = "https://freehold-menu-and-messages.lovable.app";
 
 export default {
   async fetch(request) {
