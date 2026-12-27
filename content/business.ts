@@ -7,7 +7,7 @@ export const business = {
   email: "freeholdchickencafe@gmail.com",
   hours: "7:30 AM – 9:00 PM",
   parking: "Ample parking available.",
-  delivery: "Delivery within Nakuru town is available.",
+  delivery: "Delivery is available around Nakuru, as far as Mogotio and Gilgil.",
   history:
     "Our story began in 2001 as Afraha Chicken, founded by the late Paul Maina. In 2005, we rebranded as Freehold Chicken Cafe. Today, we remain a family business, run by Nelius Maina.",
   heritage:

@@ -1,6 +1,12 @@
 import { useEffect, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import { MapPin } from "lucide-react";
-import { deliveryAreas, deliveryLocationUrl, type DeliveryDetails } from "../../content/delivery";
+import {
+  deliveryAreas,
+  deliveryFee,
+  deliveryLocationUrl,
+  distanceFromCafeKm,
+  type DeliveryDetails,
+} from "../../content/delivery";
 
 export function DeliveryLocation({
   details,
@@ -22,6 +28,9 @@ export function DeliveryLocation({
   const matches = deliveryAreas.filter((area) =>
     area.toLowerCase().includes(details.area.trim().toLowerCase()),
   );
+
+  const km = details.location ? distanceFromCafeKm(details.location) : null;
+  const fee = km === null ? null : deliveryFee(km);
 
   function shareLocation() {
     setLocationError("");
@@ -58,8 +67,8 @@ export function DeliveryLocation({
   return (
     <div className="delivery-location form-stack">
       <p className="dietary">
-        Delivery is within Nakuru town only. Share your location or enter your area and address. The
-        cafe confirms coverage and fees.
+        We deliver around Nakuru, as far as Mogotio and Gilgil. Share your location or enter your
+        area and address. The cafe confirms coverage and fees.
       </p>
       <button type="button" className="btn btn-outline" disabled={locating} onClick={shareLocation}>
         <MapPin size={18} /> {locating ? "Getting your location…" : "Share my location"}
@@ -71,6 +80,12 @@ export function DeliveryLocation({
       {details.location && (
         <div className="delivery-location-result" role="status">
           <span>Location added to your order.</span>
+          {km !== null && (
+            <span>
+              About {km.toFixed(1)} km from the cafe (straight line).
+              {fee !== null && ` Estimated delivery fee: KSh ${fee}.`}
+            </span>
+          )}
           <a href={deliveryLocationUrl(details.location)} target="_blank" rel="noreferrer">
             Check location on map
           </a>
@@ -120,8 +135,7 @@ export function DeliveryLocation({
             ))
           ) : (
             <p className="dietary">
-              No listed area matches. You can still enter your address within Nakuru town; the cafe
-              will confirm it.
+              No listed area matches. You can still enter your address; the cafe will confirm it.
             </p>
           )}
           <button type="button" className="text-link" onClick={() => setSearching(false)}>
