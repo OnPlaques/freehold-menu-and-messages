@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
-import { ArrowRight, MapPin, ShoppingBag, Plus, Minus, Clock, X } from "lucide-react";
+import { ArrowRight, ShoppingBag, Plus, Minus, Clock, X } from "lucide-react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
 import {
   Dialog,
@@ -404,7 +404,14 @@ export function Visit() {
       </div>
       <div className="visit-info">
         <div>
-          <MapPin size={21} strokeWidth={1.3} />
+          <img
+            className="storefront-thumb"
+            src="/photos/our-kitchen-small.webp"
+            alt="Front of Freehold Chicken Cafe"
+            width={480}
+            height={360}
+            loading="lazy"
+          />
           <h4>Looking for us?</h4>
           <p>Nakuru, Kenya</p>
           <ContactAction kind="directions" className="text-link" label="Find us on Google Maps">

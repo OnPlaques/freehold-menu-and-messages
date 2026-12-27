@@ -666,6 +666,17 @@ label button[role="combobox"] {
   stroke-width: 1.8;
   color: var(--primary);
 }
+.storefront-thumb {
+  display: block;
+  width: 160px;
+  height: auto;
+  border-radius: var(--radius-photo);
+}
+.gallery-own-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
 .visit-info h4 {
   margin: 16px 0 4px;
   font-size: var(--text-h3);
