@@ -1,8 +1,8 @@
 import { createFileRoute, redirect } from "@tanstack/react-router";
-import { StaffLoginPage } from "@/components/pages/staff-login";
+import { LoginPage } from "@/components/pages/staff-login";
 import { supabase } from "@/integrations/supabase/client";
 
-const description = "Staff login for Freehold Chicken Cafe table bookings.";
+const description = "Staff login for Freehold Chicken Cafe.";
 
 export const Route = createFileRoute("/auth")({
   ssr: false,
@@ -21,5 +21,5 @@ export const Route = createFileRoute("/auth")({
       { name: "robots", content: "noindex" },
     ],
   }),
-  component: StaffLoginPage,
+  component: () => <LoginPage role="staff" />,
 });

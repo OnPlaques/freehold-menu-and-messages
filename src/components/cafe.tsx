@@ -13,7 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import { BasketProvider, useBasket } from "@/hooks/use-basket";
-import { business, menu, categories, type MenuItem } from "../../content/business";
+import { business, categories, type MenuItem } from "../../content/business";
 import { callUrl, priceLabel, validKenyanPhone, whatsappUrl } from "../../content/rules";
 import chapati from "@/assets/chapati.asset.json";
 import mukimo from "@/assets/chicken-mukimo.asset.json";
@@ -68,6 +68,7 @@ function BasketLink() {
 export function AddToBasket({ item }: { item: MenuItem }) {
   const { basket, change } = useBasket();
   const quantity = basket[item.id] ?? 0;
+  if (item.soldOut) return <span className="sold-out">Not available today</span>;
   return (
     <div className="add-control">
       {quantity > 0 && (
@@ -296,6 +297,9 @@ export function Footer() {
           <Link to="/staff" preload={false}>
             Staff login
           </Link>
+          <Link to="/rider" preload={false}>
+            Rider login
+          </Link>
           <span>Made for good moments.</span>
         </div>
       </div>
@@ -360,6 +364,26 @@ export function FoodPhoto({
     />
   );
 }
+/** A dish's photo: one staff uploaded, or one shipped with the website. */
+export function DishPhoto({ item, sizes }: { item: MenuItem; sizes?: string }) {
+  if (item.photoUrl) {
+    return (
+      <img
+        className="food-photo"
+        src={item.photoUrl}
+        alt={item.name}
+        width={800}
+        height={1000}
+        loading="lazy"
+        decoding="async"
+      />
+    );
+  }
+  return item.image ? (
+    <FoodPhoto image={item.image} alt={item.name} {...(sizes ? { sizes } : {})} />
+  ) : null;
+}
+export const hasPhoto = (item: MenuItem) => Boolean(item.photoUrl || item.image);
 export function Placeholder({ label }: { label: string }) {
   return (
     <div className="illustration">
@@ -373,11 +397,7 @@ export function DishCard({ item, photo = true }: { item: MenuItem; photo?: boole
     <article className="dish-card">
       {photo && (
         <div className="food-frame">
-          {item.image ? (
-            <FoodPhoto image={item.image} alt={item.name} />
-          ) : (
-            <Placeholder label={item.name} />
-          )}
+          {hasPhoto(item) ? <DishPhoto item={item} /> : <Placeholder label={item.name} />}
         </div>
       )}
       <h3>{item.name}</h3>
@@ -430,20 +450,23 @@ export function Visit() {
     </div>
   );
 }
-export function ConfigurationNotice({ order = false }: { order?: boolean }) {
-  if (validKenyanPhone(business.whatsapp)) {
-    if (!order || menu.every((i) => i.price !== null)) return null;
-    return (
-      <div className="notice">
-        Add your dishes and send the request on WhatsApp. The cafe confirms any unlisted prices and
-        availability before your order is final.
-      </div>
-    );
-  }
+export function ConfigurationNotice() {
+  if (validKenyanPhone(business.whatsapp)) return null;
   return (
     <div className="notice">
       The cafe’s WhatsApp number is not configured. Sending is disabled until it is confirmed.
       Nothing has been submitted.
+    </div>
+  );
+}
+export function MenuProblem() {
+  return (
+    <div className="notice" role="alert">
+      The menu did not load. Please refresh the page, or{" "}
+      <ContactAction kind="call" className="underline">
+        call the cafe
+      </ContactAction>{" "}
+      to order.
     </div>
   );
 }

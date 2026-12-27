@@ -67,6 +67,319 @@ export type Database = {
         }
         Relationships: []
       }
+      lucky_fridays: {
+        Row: {
+          created_at: string
+          id: string
+          repeats: string
+          starts_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          repeats?: string
+          starts_on: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          repeats?: string
+          starts_on?: string
+        }
+        Relationships: []
+      }
+      lucky_winners: {
+        Row: {
+          created_at: string
+          draw_date: string
+          drawn_by: string
+          guest_name: string | null
+          id: string
+          table_id: string
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          draw_date: string
+          drawn_by: string
+          guest_name?: string | null
+          id?: string
+          table_id: string
+          table_name: string
+        }
+        Update: {
+          created_at?: string
+          draw_date?: string
+          drawn_by?: string
+          guest_name?: string | null
+          id?: string
+          table_id?: string
+          table_name?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lucky_winners_table_id_fkey"
+            columns: ["table_id"]
+            isOneToOne: false
+            referencedRelation: "dining_tables"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      menu_items: {
+        Row: {
+          bundled_photo: string | null
+          category: string
+          created_at: string
+          description: string
+          dietary: string
+          id: string
+          is_available: boolean
+          name: string
+          photo_path: string | null
+          price: number
+          sort_order: number
+          spice: string
+        }
+        ComputedFields: never
+        Insert: {
+          bundled_photo?: string | null
+          category: string
+          created_at?: string
+          description?: string
+          dietary?: string
+          id?: string
+          is_available?: boolean
+          name: string
+          photo_path?: string | null
+          price: number
+          sort_order?: number
+          spice?: string
+        }
+        Update: {
+          bundled_photo?: string | null
+          category?: string
+          created_at?: string
+          description?: string
+          dietary?: string
+          id?: string
+          is_available?: boolean
+          name?: string
+          photo_path?: string | null
+          price?: number
+          sort_order?: number
+          spice?: string
+        }
+        Relationships: []
+      }
+      order_items: {
+        Row: {
+          id: string
+          menu_item_id: string
+          name: string
+          order_id: string
+          quantity: number
+          unit_price: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          menu_item_id: string
+          name: string
+          order_id: string
+          quantity: number
+          unit_price: number
+        }
+        Update: {
+          id?: string
+          menu_item_id?: string
+          name?: string
+          order_id?: string
+          quantity?: number
+          unit_price?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_payments: {
+        Row: {
+          created_at: string
+          id: string
+          mpesa_code: string
+          order_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          mpesa_code: string
+          order_id: string
+          status?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          mpesa_code?: string
+          order_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_payments_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_settings: {
+        Row: {
+          delivery_base_fee: number | null
+          delivery_per_km: number | null
+          id: boolean
+          till_number: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          delivery_base_fee?: number | null
+          delivery_per_km?: number | null
+          id?: boolean
+          till_number?: string | null
+        }
+        Update: {
+          delivery_base_fee?: number | null
+          delivery_per_km?: number | null
+          id?: boolean
+          till_number?: string | null
+        }
+        Relationships: []
+      }
+      orders: {
+        Row: {
+          access_key: string
+          address: string | null
+          area: string | null
+          closed_at: string | null
+          confirmed_by: string | null
+          created_at: string
+          customer_name: string
+          customer_phone: string
+          delivery_fee: number | null
+          distance_km: number | null
+          food_total: number
+          fulfilment: string
+          id: string
+          instructions: string | null
+          latitude: number | null
+          longitude: number | null
+          order_number: number
+          paid_at: string | null
+          rider_id: string | null
+          status: string
+          submission_key: string
+          total: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          access_key?: string
+          address?: string | null
+          area?: string | null
+          closed_at?: string | null
+          confirmed_by?: string | null
+          created_at?: string
+          customer_name: string
+          customer_phone: string
+          delivery_fee?: number | null
+          distance_km?: number | null
+          food_total: number
+          fulfilment: string
+          id?: string
+          instructions?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          order_number?: never
+          paid_at?: string | null
+          rider_id?: string | null
+          status?: string
+          submission_key: string
+          total?: never
+        }
+        Update: {
+          access_key?: string
+          address?: string | null
+          area?: string | null
+          closed_at?: string | null
+          confirmed_by?: string | null
+          created_at?: string
+          customer_name?: string
+          customer_phone?: string
+          delivery_fee?: number | null
+          distance_km?: number | null
+          food_total?: number
+          fulfilment?: string
+          id?: string
+          instructions?: string | null
+          latitude?: number | null
+          longitude?: number | null
+          order_number?: never
+          paid_at?: string | null
+          rider_id?: string | null
+          status?: string
+          submission_key?: string
+          total?: never
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_rider_id_fkey"
+            columns: ["rider_id"]
+            isOneToOne: false
+            referencedRelation: "riders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      riders: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          is_active: boolean
+          name: string
+          phone: string | null
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          is_active?: boolean
+          name: string
+          phone?: string | null
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          is_active?: boolean
+          name?: string
+          phone?: string | null
+          user_id?: string | null
+        }
+        Relationships: []
+      }
       staff_emails: {
         Row: {
           created_at: string
@@ -201,6 +514,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      assign_order: {
+        Args: { p_order_id: string; p_rider_id: string }
+        Returns: undefined
+      }
       available_tables: {
         Args: { p_guests: number; p_starts_at: string }
         Returns: {
@@ -227,6 +544,16 @@ export type Database = {
         Returns: Json
       }
       booking_problem: { Args: { p_starts_at: string }; Returns: string }
+      cafe_today: { Args: Record<PropertyKey, never>; Returns: string }
+      cancel_order: { Args: { p_order_id: string }; Returns: undefined }
+      confirm_payment: { Args: { p_order_id: string }; Returns: undefined }
+      current_rider_id: { Args: Record<PropertyKey, never>; Returns: string }
+      distance_from_cafe_km: {
+        Args: { p_latitude: number; p_longitude: number }
+        Returns: number
+      }
+      draw_lucky_table: { Args: { p_table_ids: string[] }; Returns: Json }
+      finish_order: { Args: { p_order_id: string }; Returns: undefined }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -234,10 +561,39 @@ export type Database = {
         }
         Returns: boolean
       }
+      is_lucky_friday: {
+        Args: { p_date: string; p_repeats: string; p_starts_on: string }
+        Returns: boolean
+      }
       next_free_estimate: {
         Args: { p_guests: number; p_starts_at: string }
         Returns: string
       }
+      next_lucky_fridays: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          id: string
+          next_on: string
+          repeats: string
+        }[]
+      }
+      place_order: {
+        Args: {
+          p_address: string
+          p_area: string
+          p_expected_food: number
+          p_fulfilment: string
+          p_instructions: string
+          p_items: Json
+          p_latitude: number
+          p_longitude: number
+          p_name: string
+          p_phone: string
+          p_submission_key: string
+        }
+        Returns: Json
+      }
+      reject_payment: { Args: { p_order_id: string }; Returns: undefined }
       request_table: {
         Args: {
           p_guests: number
@@ -246,6 +602,15 @@ export type Database = {
           p_starts_at: string
         }
         Returns: Json
+      }
+      require_admin: { Args: Record<PropertyKey, never>; Returns: undefined }
+      set_order_fee: {
+        Args: { p_fee: number; p_order_id: string }
+        Returns: undefined
+      }
+      submit_payment: {
+        Args: { p_access_key: string; p_code: string }
+        Returns: string
       }
       table_slot: {
         Args: { p_at: string; p_table_id: string }
@@ -263,7 +628,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin"
+      app_role: "admin" | "rider"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -391,7 +756,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin"],
+      app_role: ["admin", "rider"],
     },
   },
 } as const

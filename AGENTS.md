@@ -31,7 +31,9 @@ use the editor.
 
 ## Website architecture
 - Use TanStack Start file routes with shared presentation components; this is the supported platform stack rather than Next.js.
-- Centralise owner-managed business data, menu and content in typed root content files so missing business facts remain explicit.
-- Keep order, event and catering requests client-side and WhatsApp-based with no stored submissions or payments. Reservations alone use Lovable Cloud, transactional table locking and a database exclusion constraint to prevent double booking; guest details stay private behind staff-role RLS.
+- Keep business facts and page content in typed root content files so missing facts remain explicit. The live menu, till number and delivery rates are in the database, because staff edit them; the menu in content is only the starting menu that tests compare with.
+- Store takeaway and delivery orders in Lovable Cloud; event and catering requests stay WhatsApp-only and unstored. Reservations use transactional table locking and a database exclusion constraint to prevent double booking.
+- Compute prices, fees and totals in database functions, and change an order only through functions that check the caller's role, so no page can set a price, fee or payment status. An order needs an admin-confirmed payment before it can be completed.
+- Customers open their order only by its secret link key; signed-in accounts can never read that key. Staff (admin) and riders have separate roles in user_roles, and row rules limit riders to orders assigned to them.
 - Keep each page body in its own module under src/components/pages and only shared parts in src/components/cafe.tsx, so a visit downloads only the page it opens.
 - Serve fonts as project assets with preloads, not from a third-party font host, to avoid slow first paint and font flashes.

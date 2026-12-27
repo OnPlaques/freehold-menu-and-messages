@@ -5,9 +5,22 @@ import { eatParts } from "./booking-time";
 // The staff page talks to the database as the signed-in person: its row rules let only staff in.
 const PHOTOS = "table-photos";
 
-function must<T>({ data, error }: { data: T | null; error: { message: string } | null }): T {
+export const SAVE_FAILED = "That did not save. Please check your connection and try again.";
+export function must<T>({ data, error }: { data: T | null; error: { message: string } | null }): T {
   if (error) throw new Error(error.message);
   return data as T;
+}
+
+/** Pages a list until empty, because the Data API can return fewer rows than the page size. */
+export async function all<T>(
+  getPage: (from: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
+) {
+  const rows: T[] = [];
+  for (;;) {
+    const page = must(await getPage(rows.length));
+    if (!page.length) return rows;
+    rows.push(...page);
+  }
 }
 
 export const staffQuery = queryOptions({
@@ -15,20 +28,7 @@ export const staffQuery = queryOptions({
   refetchInterval: 20_000,
   queryFn: async () => {
     const today = eatParts(Date.now()).date;
-    // Upcoming visits have a finite horizon; keep old held tables too. Page every list until empty,
-    // because the Data API can return fewer rows than the page size.
-    const all = async <T>(
-      getPage: (
-        from: number,
-      ) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
-    ) => {
-      const rows: T[] = [];
-      for (;;) {
-        const page = must(await getPage(rows.length));
-        if (!page.length) return rows;
-        rows.push(...page);
-      }
-    };
+    // Upcoming visits have a finite horizon; keep old held tables too.
     const roles = must(await supabase.from("user_roles").select("role").eq("role", "admin"));
     if (roles.length === 0) return null;
     const [tables, bookings, requests, matches, settings] = await Promise.all([
@@ -119,7 +119,7 @@ export async function saveTurnMinutes(turn_minutes: number) {
 }
 
 /** Phone photos are often over 5 MB; send a web-sized copy instead. */
-async function shrink(file: File) {
+export async function shrink(file: File) {
   const image = await createImageBitmap(file);
   const scale = Math.min(1, 1200 / Math.max(image.width, image.height));
   const canvas = document.createElement("canvas");

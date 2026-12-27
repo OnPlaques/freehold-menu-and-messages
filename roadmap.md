@@ -1,5 +1,8 @@
 # Current work
 
+- Stored orders, M-Pesa codes, staff menu/rates/till, riders and Lucky Friday are built; database rules are tested. Still to do: try every new page in a browser on phone and desktop (order, pay, staff tabs, photo upload, rider login), then update README.md and TODO.md, which still describe WhatsApp-only orders.
+- Owner to supply: till number, delivery base fee and per-km rate, rider emails.
+
 - Delivery location sharing, searchable real Nakuru town area suggestions and WhatsApp location details are complete. Desktop/phone checks cover permission denial, manual address, shared coordinates, removal and pickup isolation; delivery rule tests pass. Coverage confirmed: Nakuru town only; exact destination and fees remain subject to cafe confirmation. Admin work stays deferred until the owner asks, before domain connection.
 
 - Table bookings are complete and checked: instant confirmation, concurrent booking protection, waiting-list matching, staff add/edit/photo/cancel/free, sign-out, visitor privacy and 26 rule tests.

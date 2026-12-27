@@ -25,16 +25,21 @@ export const story = {
   philosophy:
     "We believe a good meal should be simple, satisfying and served with care. From our chicken dishes to the welcome at your table, we want every visit to feel comfortable and unhurried — a chance to enjoy good food and good company.",
 };
+export const bundledPhotos = ["chapati", "mukimo", "kienyeji", "plainChicken"] as const;
+export type BundledPhoto = (typeof bundledPhotos)[number];
 export type MenuItem = {
   id: string;
   name: string;
   description: string;
   category: string;
   price: number | null;
-  image?: "chapati" | "mukimo" | "kienyeji" | "plainChicken";
+  image?: BundledPhoto;
+  photoUrl?: string;
+  soldOut?: boolean;
   dietary: string;
   spice: string;
 };
+// The menu the owner first supplied. The live menu is in the database, edited in Staff → Menu.
 export const menu: MenuItem[] = [
   {
     id: "quarter-kuku-plain",

@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ResetPasswordPage } from "@/components/pages/staff-login";
 
-const description = "Choose a new staff password for Freehold Chicken Cafe.";
+const description = "Choose a new password for Freehold Chicken Cafe.";
 
 export const Route = createFileRoute("/reset-password")({
   ssr: false,

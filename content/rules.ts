@@ -1,4 +1,5 @@
 import { business, type MenuItem } from "./business";
+export const MAX_PER_DISH = 50;
 export function validKenyanPhone(value: string) {
   return /^(?:0[17]\d{8}|\+254[17]\d{8})$/.test(value.replace(/[\s-]/g, ""));
 }

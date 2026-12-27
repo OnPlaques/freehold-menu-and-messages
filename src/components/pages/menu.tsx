@@ -1,7 +1,13 @@
-import { Intro, DishCard, CategoryNav } from "@/components/cafe";
-import { menu } from "../../../content/business";
+import { Intro, DishCard, CategoryNav, MenuProblem } from "@/components/cafe";
+import type { MenuItem } from "../../../content/business";
 
-export function MenuPage({ category = "All" }: { category?: string }) {
+export function MenuPage({
+  menu,
+  category = "All",
+}: {
+  menu: MenuItem[] | undefined;
+  category?: string;
+}) {
   return (
     <div className="container">
       <Intro
@@ -15,9 +21,10 @@ export function MenuPage({ category = "All" }: { category?: string }) {
           and availability still require confirmation.
         </div>
         <CategoryNav category={category} to="/menu" />
+        {!menu && <MenuProblem />}
         <div className="dish-grid menu-grid">
           {menu
-            .filter((i) => category === "All" || i.category === category)
+            ?.filter((i) => category === "All" || i.category === category)
             .map((i) => (
               <div key={i.id}>
                 <DishCard item={i} />

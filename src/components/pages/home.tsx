@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, MapPin, Utensils, Leaf, Heart } from "lucide-react";
-import { Eyebrow, DishCard, Visit } from "@/components/cafe";
-import { business, menu } from "../../../content/business";
+import { Eyebrow, DishCard, hasPhoto, MenuProblem, Visit } from "@/components/cafe";
+import { business, type MenuItem } from "../../../content/business";
 
-export function Home() {
+export function Home({ menu }: { menu: MenuItem[] | undefined }) {
   return (
     <>
       <div className="container hero hero-text-only">
@@ -57,12 +57,11 @@ export function Home() {
             Explore the full menu <ArrowRight size={15} />
           </Link>
         </div>
+        {!menu && <MenuProblem />}
         <div className="dish-grid">
-          {menu
-            .filter((item) => item.image)
-            .map((item) => (
-              <DishCard key={item.id} item={item} />
-            ))}
+          {menu?.filter(hasPhoto).map((item) => (
+            <DishCard key={item.id} item={item} />
+          ))}
         </div>
         <div className="photo-note">
           Prices are in Kenyan shillings. Availability is confirmed by the cafe.

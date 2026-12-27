@@ -24,11 +24,15 @@ import { Route as OrderRouteImport } from './routes/order'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReserveRouteImport } from './routes/reserve'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RiderLoginRouteImport } from './routes/rider-login'
 import { Route as SignatureRouteImport } from './routes/signature'
 import { Route as StoryRouteImport } from './routes/story'
+import { Route as AuthenticatedRiderRouteImport } from './routes/_authenticated/rider'
 import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
+import { Route as OrderKeyRouteImport } from './routes/order_.$key'
+import { Route as ApiPublicMenuPhotoFileRouteImport } from './routes/api/public/menu-photo.$file'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -104,6 +108,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
   path: '/reset-password',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RiderLoginRoute = RiderLoginRouteImport.update({
+  id: '/rider-login',
+  path: '/rider-login',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignatureRoute = SignatureRouteImport.update({
   id: '/signature',
   path: '/signature',
@@ -113,6 +122,11 @@ const StoryRoute = StoryRouteImport.update({
   id: '/story',
   path: '/story',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRiderRoute = AuthenticatedRiderRouteImport.update({
+  id: '/rider',
+  path: '/rider',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
   id: '/staff',
@@ -128,6 +142,16 @@ const JournalSlugRoute = JournalSlugRouteImport.update({
   id: '/$slug',
   path: '/$slug',
   getParentRoute: () => JournalRoute,
+} as any)
+const OrderKeyRoute = OrderKeyRouteImport.update({
+  id: '/order_/$key',
+  path: '/order/$key',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPublicMenuPhotoFileRoute = ApiPublicMenuPhotoFileRouteImport.update({
+  id: '/api/public/menu-photo/$file',
+  path: '/api/public/menu-photo/$file',
+  getParentRoute: () => rootRouteImport,
 } as any)
 
 export interface FileRoutesByFullPath {
@@ -145,11 +169,15 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/reserve': typeof ReserveRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rider-login': typeof RiderLoginRoute
   '/signature': typeof SignatureRoute
   '/story': typeof StoryRoute
+  '/rider': typeof AuthenticatedRiderRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/order/$key': typeof OrderKeyRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/menu-photo/$file': typeof ApiPublicMenuPhotoFileRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -165,11 +193,15 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/reserve': typeof ReserveRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rider-login': typeof RiderLoginRoute
   '/signature': typeof SignatureRoute
   '/story': typeof StoryRoute
+  '/rider': typeof AuthenticatedRiderRoute
   '/staff': typeof AuthenticatedStaffRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/order/$key': typeof OrderKeyRoute
   '/journal': typeof JournalIndexRoute
+  '/api/public/menu-photo/$file': typeof ApiPublicMenuPhotoFileRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -188,11 +220,15 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/reserve': typeof ReserveRoute
   '/reset-password': typeof ResetPasswordRoute
+  '/rider-login': typeof RiderLoginRoute
   '/signature': typeof SignatureRoute
   '/story': typeof StoryRoute
+  '/_authenticated/rider': typeof AuthenticatedRiderRoute
   '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/journal/$slug': typeof JournalSlugRoute
+  '/order_/$key': typeof OrderKeyRoute
   '/journal/': typeof JournalIndexRoute
+  '/api/public/menu-photo/$file': typeof ApiPublicMenuPhotoFileRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -211,11 +247,15 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reserve'
     | '/reset-password'
+    | '/rider-login'
     | '/signature'
     | '/story'
+    | '/rider'
     | '/staff'
     | '/journal/$slug'
+    | '/order/$key'
     | '/journal/'
+    | '/api/public/menu-photo/$file'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -231,11 +271,15 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reserve'
     | '/reset-password'
+    | '/rider-login'
     | '/signature'
     | '/story'
+    | '/rider'
     | '/staff'
     | '/journal/$slug'
+    | '/order/$key'
     | '/journal'
+    | '/api/public/menu-photo/$file'
   id:
     | '__root__'
     | '/'
@@ -253,11 +297,15 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/reserve'
     | '/reset-password'
+    | '/rider-login'
     | '/signature'
     | '/story'
+    | '/_authenticated/rider'
     | '/_authenticated/staff'
     | '/journal/$slug'
+    | '/order_/$key'
     | '/journal/'
+    | '/api/public/menu-photo/$file'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -276,8 +324,11 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   ReserveRoute: typeof ReserveRoute
   ResetPasswordRoute: typeof ResetPasswordRoute
+  RiderLoginRoute: typeof RiderLoginRoute
   SignatureRoute: typeof SignatureRoute
   StoryRoute: typeof StoryRoute
+  OrderKeyRoute: typeof OrderKeyRoute
+  ApiPublicMenuPhotoFileRoute: typeof ApiPublicMenuPhotoFileRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -387,6 +438,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ResetPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/rider-login': {
+      id: '/rider-login'
+      path: '/rider-login'
+      fullPath: '/rider-login'
+      preLoaderRoute: typeof RiderLoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signature': {
       id: '/signature'
       path: '/signature'
@@ -400,6 +458,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/story'
       preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/rider': {
+      id: '/_authenticated/rider'
+      path: '/rider'
+      fullPath: '/rider'
+      preLoaderRoute: typeof AuthenticatedRiderRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/_authenticated/staff': {
       id: '/_authenticated/staff'
@@ -422,14 +487,30 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JournalSlugRouteImport
       parentRoute: typeof JournalRoute
     }
+    '/order_/$key': {
+      id: '/order_/$key'
+      path: '/order/$key'
+      fullPath: '/order/$key'
+      preLoaderRoute: typeof OrderKeyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/menu-photo/$file': {
+      id: '/api/public/menu-photo/$file'
+      path: '/api/public/menu-photo/$file'
+      fullPath: '/api/public/menu-photo/$file'
+      preLoaderRoute: typeof ApiPublicMenuPhotoFileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedRiderRoute: typeof AuthenticatedRiderRoute
   AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedRiderRoute: AuthenticatedRiderRoute,
   AuthenticatedStaffRoute: AuthenticatedStaffRoute,
 }
 
@@ -465,8 +546,11 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   ReserveRoute: ReserveRoute,
   ResetPasswordRoute: ResetPasswordRoute,
+  RiderLoginRoute: RiderLoginRoute,
   SignatureRoute: SignatureRoute,
   StoryRoute: StoryRoute,
+  OrderKeyRoute: OrderKeyRoute,
+  ApiPublicMenuPhotoFileRoute: ApiPublicMenuPhotoFileRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

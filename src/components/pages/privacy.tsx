@@ -16,8 +16,16 @@ export function PrivacyPage() {
         <h2>What you choose to share</h2>
         <p>
           Ordering and enquiry forms ask for your name, phone number, order or event details, and
-          sometimes a delivery address. Do not include sensitive information. Order, event and
-          catering entries and your plate stay in the open page; this website does not save them.
+          sometimes a delivery address. Do not include sensitive information. Event and catering
+          entries and your plate stay in the open page; this website does not save them.
+        </p>
+        <h2>Takeaway and delivery orders</h2>
+        <p>
+          When you place an order, we save your name, phone number, dishes, instructions, delivery
+          address, any location you share and your M-Pesa code. Cafe staff who sign in can see them.
+          A rider sees your name, phone number, dishes and location only while your order is
+          assigned to them. Anyone with your private order link can open that order, so keep it to
+          yourself. The owner of this website is emailed about each new order.
         </p>
         <h2>Table bookings and requests</h2>
         <p>
@@ -29,10 +37,10 @@ export function PrivacyPage() {
         </p>
         <h2>WhatsApp requests</h2>
         <p>
-          When sending is enabled, choosing to request an order, event or catering, or to send your
-          table booking, opens WhatsApp with your request filled in. You choose whether to send it.
-          The cafe receives information only after you send the message. WhatsApp’s own privacy
-          terms apply; review them before sending. The cafe must confirm order, event and catering
+          When sending is enabled, choosing to request an event or catering, or to send your order
+          or table booking, opens WhatsApp with your request filled in. You choose whether to send
+          it. The cafe receives information only after you send the message. WhatsApp’s own privacy
+          terms apply; review them before sending. The cafe must confirm event and catering
           requests.
         </p>
         <h2>How the cafe uses information</h2>

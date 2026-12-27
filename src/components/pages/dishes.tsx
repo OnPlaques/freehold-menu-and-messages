@@ -1,13 +1,22 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
-import { AddToBasket, Eyebrow, Intro, FoodPhoto, DishCard } from "@/components/cafe";
-import { menu } from "../../../content/business";
+import {
+  AddToBasket,
+  DishCard,
+  DishPhoto,
+  Eyebrow,
+  FoodPhoto,
+  hasPhoto,
+  Intro,
+  MenuProblem,
+} from "@/components/cafe";
+import type { MenuItem } from "../../../content/business";
 import { priceLabel } from "../../../content/rules";
 
-const chicken = menu.filter((i) => i.category === "Chicken");
-const signatures = chicken.filter((i) => i.image);
-const otherChicken = chicken.filter((i) => !i.image);
-export function SignaturePage() {
+export function SignaturePage({ menu }: { menu: MenuItem[] | undefined }) {
+  const chicken = menu?.filter((i) => i.category === "Chicken") ?? [];
+  const signatures = chicken.filter(hasPhoto);
+  const otherChicken = chicken.filter((i) => !hasPhoto(i));
   return (
     <div className="container">
       <Intro
@@ -16,10 +25,11 @@ export function SignaturePage() {
         description="Quarter, half, three-quarter and full chicken, plus quarter chicken with mukimo, chapati or ugali. Prices are in Kenyan shillings."
       />
       <div className="page-content">
+        {!menu && <MenuProblem />}
         {signatures.map((i, index) => (
           <article className="editorial-row" key={i.id}>
             <div className="editorial-image">
-              {i.image && <FoodPhoto image={i.image} alt={i.name} />}
+              <DishPhoto item={i} />
             </div>
             <div>
               <Eyebrow>Signature 0{index + 1}</Eyebrow>
@@ -33,7 +43,7 @@ export function SignaturePage() {
             </div>
           </article>
         ))}
-        <h2 className="more-heading">More chicken, your way.</h2>
+        {otherChicken.length > 0 && <h2 className="more-heading">More chicken, your way.</h2>}
         <div className="dish-grid">
           {otherChicken.map((i) => (
             <DishCard key={i.id} item={i} photo={false} />
@@ -43,7 +53,7 @@ export function SignaturePage() {
     </div>
   );
 }
-export function BreakfastPage() {
+export function BreakfastPage({ menu }: { menu: MenuItem[] | undefined }) {
   return (
     <div className="container">
       <Intro
@@ -75,9 +85,10 @@ export function BreakfastPage() {
             </div>
           </div>
         </div>
+        {!menu && <MenuProblem />}
         <div className="dish-grid">
           {menu
-            .filter((i) => ["Snacks", "Drinks"].includes(i.category))
+            ?.filter((i) => ["Snacks", "Drinks"].includes(i.category))
             .map((i) => (
               <DishCard key={i.id} item={i} photo={false} />
             ))}

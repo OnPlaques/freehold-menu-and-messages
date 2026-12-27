@@ -1,8 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { loadShop } from "@/lib/shop-query";
 import { MenuPage } from "@/components/pages/menu";
 export const Route = createFileRoute("/menu")({
   validateSearch: (s: Record<string, unknown>): { category?: string } =>
     typeof s["category"] === "string" ? { category: s["category"] } : {},
+  loader: ({ context }) => loadShop(context.queryClient),
   head: () => ({
     meta: [
       { title: "Our Menu | Freehold Chicken Cafe" },
@@ -26,5 +28,10 @@ export const Route = createFileRoute("/menu")({
 function Page() {
   const { category } = Route.useSearch();
   const allowed = ["All", "Chicken", "Snacks", "Drinks"];
-  return <MenuPage category={category && allowed.includes(category) ? category : "All"} />;
+  return (
+    <MenuPage
+      menu={Route.useLoaderData()?.menu}
+      category={category && allowed.includes(category) ? category : "All"}
+    />
+  );
 }

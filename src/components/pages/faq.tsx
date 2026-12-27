@@ -5,15 +5,15 @@ import { business } from "../../../content/business";
 const faqs = [
   [
     "How do I order?",
-    "Add dishes to My Plate and request your order on WhatsApp. The cafe confirms prices and availability, and your order is final only once they reply.",
+    "Add dishes to My Plate, choose takeaway or delivery, and place your order. It is complete once the cafe confirms your payment. You can message the cafe on WhatsApp from your order page.",
   ],
   [
     "Do you offer delivery?",
-    `${business.delivery} Request delivery through the order form; fees and arrangements are confirmed directly by the cafe.`,
+    `${business.delivery} Choose Delivery on the order form and share your location or address. Your order page shows the fee, or the cafe confirms it.`,
   ],
   [
     "How do I pay?",
-    "The cafe confirms payment arrangements when replying to your request. This website does not accept card payments.",
+    "Your order page shows how to pay by M-Pesa when the cafe’s till number is available. Enter your M-Pesa code there and the cafe confirms it. This website does not accept card payments.",
   ],
   [
     "How do table reservations work?",

@@ -6,13 +6,16 @@ import {
   deliveryLocationUrl,
   distanceFromCafeKm,
   type DeliveryDetails,
+  type DeliveryRates,
 } from "../../content/delivery";
 
 export function DeliveryLocation({
   details,
+  rates,
   onChange,
 }: {
   details: DeliveryDetails;
+  rates: DeliveryRates;
   onChange: Dispatch<SetStateAction<DeliveryDetails>>;
 }) {
   const [searching, setSearching] = useState(false);
@@ -30,7 +33,7 @@ export function DeliveryLocation({
   );
 
   const km = details.location ? distanceFromCafeKm(details.location) : null;
-  const fee = km === null ? null : deliveryFee(km);
+  const fee = km === null ? null : deliveryFee(km, rates);
 
   function shareLocation() {
     setLocationError("");
@@ -103,6 +106,7 @@ export function DeliveryLocation({
           autoComplete="off"
           autoCorrect="off"
           enterKeyHint="next"
+          maxLength={80}
           placeholder="Start typing, e.g. London"
           value={details.area}
           required={!details.location}
@@ -141,6 +145,7 @@ export function DeliveryLocation({
         Street, building or landmark
         <input
           name="address"
+          maxLength={200}
           placeholder="e.g. opposite the stage"
           autoComplete="street-address"
           required={!details.location}
@@ -149,7 +154,10 @@ export function DeliveryLocation({
         />
       </label>
       <p className="delivery-note">
-        Around Nakuru, as far as Mogotio and Gilgil. The cafe confirms the fee on WhatsApp.
+        Around Nakuru, as far as Mogotio and Gilgil.{" "}
+        {rates.baseFee === null || rates.perKm === null
+          ? "The cafe will confirm the delivery fee."
+          : "Use your location to see the fee now; otherwise the cafe will confirm it."}
       </p>
     </div>
   );

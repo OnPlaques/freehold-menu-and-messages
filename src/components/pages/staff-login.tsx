@@ -6,13 +6,13 @@ import { lovable } from "@/integrations/lovable";
 import { supabase } from "@/integrations/supabase/client";
 
 type Mode = "signin" | "signup" | "forgot";
-const heading: Record<Mode, string> = {
-  signin: "Staff login",
-  signup: "Create your staff login",
-  forgot: "Forgotten password",
+const headings = {
+  staff: { signin: "Staff login", signup: "Create your staff login" },
+  rider: { signin: "Rider login", signup: "Create your rider login" },
 };
 
-export function StaffLoginPage() {
+export function LoginPage({ role }: { role: "staff" | "rider" }) {
+  const page = `${window.location.origin}${role === "rider" ? "/rider-login" : "/auth"}`;
   const [mode, setMode] = useState<Mode>("signin");
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
@@ -27,9 +27,9 @@ export function StaffLoginPage() {
     setBusy(true);
     setError("");
     const result = await lovable.auth.signInWithOAuth(provider, {
-      redirect_uri: `${window.location.origin}/auth`,
+      redirect_uri: page,
     });
-    // On success the page moves to the bookings by itself.
+    // On success the page moves on by itself.
     if (result.error) setError("That sign-in did not finish. Please try again.");
     if (!result.redirected) setBusy(false);
   }
@@ -54,7 +54,7 @@ export function StaffLoginPage() {
       const { data, error } = await supabase.auth.signUp({
         email,
         password,
-        options: { emailRedirectTo: `${window.location.origin}/auth` },
+        options: { emailRedirectTo: page },
       });
       if (error) {
         setError(
@@ -80,7 +80,7 @@ export function StaffLoginPage() {
       <div className="booking booking-narrow booking-body">
         <div>
           <Eyebrow>Freehold Chicken Cafe</Eyebrow>
-          <h1>{heading[mode]}</h1>
+          <h1>{mode === "forgot" ? "Forgotten password" : headings[role][mode]}</h1>
         </div>
         {mode !== "forgot" && (
           <div className="booking-actions">
@@ -168,12 +168,18 @@ export function StaffLoginPage() {
             )}
           </div>
         </form>
-        <p className="field-hint">
-          Only the cafe’s staff email can see bookings. Looking for a table?{" "}
-          <Link to="/reserve" className="text-link">
-            Reserve one here
-          </Link>
-        </p>
+        {role === "staff" ? (
+          <p className="field-hint">
+            Only the cafe’s staff email can see bookings and orders. Looking for a table?{" "}
+            <Link to="/reserve" className="text-link">
+              Reserve one here
+            </Link>
+          </p>
+        ) : (
+          <p className="field-hint">
+            Use the email you gave the cafe. You will see only the deliveries given to you.
+          </p>
+        )}
       </div>
     </div>
   );
@@ -202,7 +208,10 @@ export function ResetPasswordPage() {
           <>
             <p>This link has expired or was already used. Ask for a new one.</p>
             <Link to="/auth" className="btn">
-              Back to staff login
+              Staff login
+            </Link>
+            <Link to="/rider-login" className="btn btn-outline">
+              Rider login
             </Link>
           </>
         )}
@@ -218,7 +227,12 @@ export function ResetPasswordPage() {
               setBusy(false);
               if (error) {
                 setError("That password could not be saved. Try a stronger or different one.");
-              } else navigate({ to: "/staff", replace: true });
+              } else {
+                // Riders and staff share this page; send each to their own.
+                const { data } = await supabase.from("user_roles").select("role");
+                const isRider = data?.length === 1 && data[0]?.role === "rider";
+                navigate({ to: isRider ? "/rider" : "/staff", replace: true });
+              }
             }}
           >
             <label>

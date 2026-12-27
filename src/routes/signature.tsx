@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { loadShop } from "@/lib/shop-query";
 import { SignaturePage } from "@/components/pages/dishes";
 export const Route = createFileRoute("/signature")({
+  loader: ({ context }) => loadShop(context.queryClient),
   head: () => ({
     meta: [
       { title: "Signature Chicken | Freehold Chicken Cafe" },
@@ -19,5 +21,8 @@ export const Route = createFileRoute("/signature")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: SignaturePage,
+  component: Page,
 });
+function Page() {
+  return <SignaturePage menu={Route.useLoaderData()?.menu} />;
+}

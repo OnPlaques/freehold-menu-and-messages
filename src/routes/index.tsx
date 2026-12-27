@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { loadShop } from "@/lib/shop-query";
 import { Home } from "@/components/pages/home";
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => loadShop(context.queryClient),
   head: () => ({
     meta: [
       { title: "Freehold Chicken Cafe | Good chicken, quietly done well." },
@@ -31,5 +33,8 @@ export const Route = createFileRoute("/")({
       },
     ],
   }),
-  component: Home,
+  component: Page,
 });
+function Page() {
+  return <Home menu={Route.useLoaderData()?.menu} />;
+}

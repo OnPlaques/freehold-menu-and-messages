@@ -15,6 +15,20 @@
       "when": 1798332345269,
       "tag": "0001_staff_email_role_changes",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798387534765,
+      "tag": "0002_rider_role",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1798387649787,
+      "tag": "0003_orders_riders_lucky_friday",
+      "breakpoints": true
     }
   ]
 }

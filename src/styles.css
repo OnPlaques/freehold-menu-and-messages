@@ -1011,6 +1011,40 @@ label button[role="combobox"] {
   font-variant-numeric: tabular-nums;
 }
 
+.total + .total-line {
+  padding-top: 0;
+}
+.sold-out {
+  font-size: var(--text-small);
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+.order-item .sold-out {
+  grid-column: 1 / -1;
+}
+.pay-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+.pay-facts dt {
+  font-size: var(--text-small);
+  color: var(--muted-foreground);
+}
+.pay-facts dd {
+  font-family: var(--font-heading);
+  font-size: var(--text-h3);
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.booking-ticket .order-total {
+  font-size: 1.125rem;
+}
+.booking-ticket .order-total dt {
+  font-weight: 700;
+  color: var(--foreground);
+}
+
 /* ---------- Forms ---------- */
 .form-grid {
   display: grid;
@@ -1467,6 +1501,7 @@ label button[role="combobox"] {
   font-size: var(--text-h4);
 }
 .staff .filters {
+  flex-wrap: wrap;
   margin-bottom: 0;
 }
 .staff > .btn {
@@ -1529,6 +1564,7 @@ section > .staff-head h2 {
 }
 .staff-estimate {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-end;
   gap: 12px;
   margin-top: 16px;
@@ -1557,6 +1593,73 @@ section > .staff-head h2 {
   min-height: 0;
   margin: 0;
   accent-color: var(--primary);
+}
+.order-card {
+  align-items: start;
+}
+.order-lines {
+  margin-top: 10px;
+  font-weight: 600;
+}
+.order-card p + p,
+.order-lines + p {
+  margin-top: 10px;
+}
+.order-card .text-link {
+  margin-right: 16px;
+}
+.staff-inline {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+.staff-inline label,
+.rider-picker {
+  flex: 1 1 150px;
+}
+.rider-picker {
+  width: auto;
+  height: 52px;
+  border: 1.5px solid var(--control-border);
+  border-radius: var(--radius);
+  font-size: 1rem;
+}
+.staff-note {
+  margin-bottom: 16px;
+  overflow-wrap: anywhere;
+}
+.dish-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.dish-line .food-photo {
+  flex-shrink: 0;
+  width: 64px;
+}
+.dish-preview .food-photo {
+  width: 160px;
+}
+.lucky-tables {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-block: 12px 16px;
+}
+.lucky-calendar {
+  width: fit-content;
+  margin-block: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--card);
+}
+.lucky-calendar[data-slot="calendar"] {
+  --cell-size: 2.6rem;
+}
+.plan-save {
+  margin-top: 16px;
 }
 .login-links {
   display: grid;
@@ -2019,6 +2122,10 @@ section > .staff-head h2 {
   .staff-row {
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
+  }
+  .staff-row.order-card {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 380px);
+    align-items: start;
   }
   .footer-grid {
     grid-template-columns: repeat(3, auto);

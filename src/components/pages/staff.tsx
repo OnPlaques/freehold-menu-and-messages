@@ -3,6 +3,9 @@ import { getRouteApi, Link, useNavigate } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { LogOut, Pencil, Plus } from "lucide-react";
 import { Eyebrow } from "@/components/cafe";
+import { LuckyPanel } from "@/components/pages/staff-lucky";
+import { MenuPanel } from "@/components/pages/staff-menu";
+import { OrdersPanel, RidersPanel, SettingsPanel } from "@/components/pages/staff-orders";
 import { TablePicture } from "@/components/table-picture";
 import { WhatsAppIcon } from "@/components/whatsapp-icon";
 import {
@@ -16,9 +19,11 @@ import {
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { clockLabel, dayLabel, eatParts, MAX_GUESTS } from "@/lib/booking-time";
+import { staffOrdersQuery } from "@/lib/admin-data";
 import {
   closeBooking,
   markRequest,
+  SAVE_FAILED,
   saveTable,
   saveTurnMinutes,
   staffQuery,
@@ -32,7 +37,17 @@ import { whatsappUrl } from "../../../content/rules";
 const route = getRouteApi("/_authenticated/staff");
 const people = (n: number) => `${n} ${n === 1 ? "guest" : "guests"}`;
 const firstName = (name: string) => name.trim().split(/\s+/)[0] ?? name;
-const FAILED = "That did not save. Please check your connection and try again.";
+
+const headings = {
+  bookings: "Table bookings",
+  requests: "Table bookings",
+  tables: "Table bookings",
+  orders: "Orders",
+  menu: "Menu",
+  riders: "Riders",
+  lucky: "Lucky Friday",
+  settings: "Till and delivery",
+};
 
 export function StaffPage() {
   const { tab = "bookings" } = route.useSearch();
@@ -40,6 +55,7 @@ export function StaffPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const { data, isError, refetch } = useQuery(staffQuery);
+  const orders = useQuery({ ...staffOrdersQuery, enabled: Boolean(data) });
   const [status, setStatus] = useState("");
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
@@ -59,7 +75,7 @@ export function StaffPage() {
     <div className="staff-head">
       <div>
         <Eyebrow>Freehold staff</Eyebrow>
-        <h1>Table bookings</h1>
+        <h1>{headings[tab]}</h1>
       </div>
       <button className="btn btn-outline" onClick={signOut}>
         <LogOut size={18} aria-hidden="true" /> Log out
@@ -89,7 +105,10 @@ export function StaffPage() {
         {head}
         <p className="notice">
           {user.email} is not a staff email, so it cannot see bookings. Log out, then use the cafe’s
-          staff email.
+          staff email. Riders:{" "}
+          <Link to="/rider" className="text-link">
+            open your deliveries
+          </Link>
         </p>
       </div>
     );
@@ -113,7 +132,12 @@ export function StaffPage() {
           [
             ["bookings", `Bookings (${data.bookings.length})`],
             ["requests", `Requests (${data.requests.length})`],
+            ["orders", orders.data ? `Orders (${orders.data.open.length})` : "Orders"],
             ["tables", "Tables"],
+            ["menu", "Menu"],
+            ["riders", "Riders"],
+            ["lucky", "Lucky Friday"],
+            ["settings", "Till and delivery"],
           ] as const
         ).map(([key, label]) => (
           <Link
@@ -133,6 +157,11 @@ export function StaffPage() {
       )}
       {tab === "requests" && <Requests data={data} onDone={refresh} onStatus={setStatus} />}
       {tab === "tables" && <Tables data={data} onDone={refresh} onStatus={setStatus} />}
+      {tab === "orders" && <OrdersPanel onStatus={setStatus} />}
+      {tab === "menu" && <MenuPanel onStatus={setStatus} />}
+      {tab === "riders" && <RidersPanel onStatus={setStatus} />}
+      {tab === "lucky" && <LuckyPanel staff={data} now={now} onStatus={setStatus} />}
+      {tab === "settings" && <SettingsPanel onStatus={setStatus} />}
     </div>
   );
 }
@@ -190,7 +219,7 @@ function RequestActions({
   const mark = useMutation({
     mutationFn: (status: "messaged" | "closed") => markRequest(request.id, status),
     onSuccess: onDone,
-    onError: () => onStatus(FAILED),
+    onError: () => onStatus(SAVE_FAILED),
   });
   const when = `${dayLabel(request.visit_date)} at ${clockLabel(request.starts_at)}`;
   const text = table
@@ -233,7 +262,9 @@ function Bookings({ data, now, onDone, onStatus }: Panel & { now: number }) {
           : `${booking.guest_name}’s booking is cancelled.`,
       ),
     onError: (error) =>
-      onStatus(error.message === "already closed" ? "That booking was already closed." : FAILED),
+      onStatus(
+        error.message === "already closed" ? "That booking was already closed." : SAVE_FAILED,
+      ),
     onSettled: onDone,
   });
   const today = eatParts(now).date;
@@ -363,7 +394,7 @@ function Tables({ data, onDone, onStatus }: Panel) {
       onStatus("The estimate is saved.");
       return onDone();
     },
-    onError: () => onStatus(FAILED),
+    onError: () => onStatus(SAVE_FAILED),
   });
   return (
     <>
@@ -544,7 +575,7 @@ function TableForm({
       </label>
       {save.isError && (
         <p role="alert" className="error-text">
-          {FAILED}
+          {SAVE_FAILED}
         </p>
       )}
       <button className="btn" disabled={save.isPending}>
