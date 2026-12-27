@@ -10,6 +10,8 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     scrollRestoration: true,
+    // Cross-fade between pages where the browser supports it.
+    defaultViewTransition: true,
     // Pages are small separate files; fetch the ones linked on screen so taps open at once.
     defaultPreload: "viewport",
     // Lets Query own freshness; set caching defaults on the QueryClient, not the router.

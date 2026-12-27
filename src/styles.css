@@ -5,14 +5,14 @@
 @font-face {
   font-family: "Figtree";
   font-weight: 300 900;
-  font-display: swap;
+  font-display: optional;
   src: url("/__l5e/assets-v1/12013eee-c659-4966-b758-81f586148ba3/figtree-latin.woff2")
     format("woff2");
 }
 @font-face {
   font-family: "Caprasimo";
   font-weight: 400;
-  font-display: swap;
+  font-display: optional;
   src: url("/__l5e/assets-v1/9b489720-7dbc-4c9f-8b5a-2abf46b061da/caprasimo-latin.woff2")
     format("woff2");
 }
@@ -20,7 +20,7 @@
 @font-face {
   font-family: "Freehold Fractions";
   font-weight: 300 900;
-  font-display: swap;
+  font-display: optional;
   src: url("/__l5e/assets-v1/12013eee-c659-4966-b758-81f586148ba3/figtree-latin.woff2")
     format("woff2");
   unicode-range: U+00BC-00BE;
@@ -1041,33 +1041,74 @@ label button[role="combobox"] {
 
 /* ---------- Table booking ---------- */
 .delivery-location {
-  min-width: 0;
-  padding-top: 8px;
-}
-.delivery-area-results,
-.delivery-location-result {
   display: grid;
+  gap: 14px;
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--cream-raised);
+}
+.delivery-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  padding: 12px;
+}
+.delivery-head h3 {
+  margin: 0;
+  font-size: var(--text-h4);
+}
+.delivery-gps {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 14px;
   border: 1px solid var(--control-border);
-  border-radius: var(--radius);
-}
-.delivery-area-results {
-  max-height: 240px;
-  overflow-y: auto;
-}
-.delivery-area-results > button {
-  min-height: 44px;
-  padding: 8px 12px;
-  border-radius: var(--radius);
-  text-align: left;
-}
-.delivery-area-results > button:hover {
-  background: var(--secondary);
-}
-.delivery-location-result {
-  overflow-wrap: anywhere;
+  border-radius: 999px;
   font-size: 0.875rem;
+  font-weight: 600;
+}
+.delivery-pin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  font-size: 0.875rem;
+}
+.delivery-pin a {
+  color: var(--primary);
+  font-weight: 600;
+}
+.delivery-pin button {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+}
+.delivery-areas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.delivery-areas button {
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  font-size: 0.875rem;
+}
+.delivery-areas button[aria-pressed="true"] {
+  background: var(--espresso);
+  border-color: var(--espresso);
+  color: var(--cream);
+}
+.delivery-note {
+  margin: 0;
+  font-size: 0.8125rem;
+  color: var(--muted-foreground);
 }
 
 .booking {
@@ -2066,5 +2107,13 @@ section > .staff-head h2 {
   *::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }
