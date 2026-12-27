@@ -10,9 +10,9 @@ import {
 import { Eyebrow, Intro, ConfigurationNotice } from "@/components/cafe";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { business } from "../../../content/business";
-import { validKenyanPhone, todayEAT, validReservation } from "../../../content/rules";
+import { validKenyanPhone, todayEAT } from "../../../content/rules";
 
-export function RequestForm({ kind }: { kind: "reservation" | "event" | "catering" }) {
+export function RequestForm({ kind }: { kind: "event" | "catering" }) {
   const [error, setError] = useState("");
   const [guests, setGuests] = useState("2");
   const [dateMin, setDateMin] = useState("");
@@ -26,13 +26,6 @@ export function RequestForm({ kind }: { kind: "reservation" | "event" | "caterin
         const phone = String(data.get("phone") ?? "");
         if (!validKenyanPhone(phone)) {
           setError("Please enter a valid Kenyan phone number: 07…, 01… or +254….");
-          return;
-        }
-        if (
-          kind === "reservation" &&
-          !validReservation(String(data.get("date")), String(data.get("time")))
-        ) {
-          setError("Choose a future date and time in East Africa Time.");
           return;
         }
         if (!validKenyanPhone(business.whatsapp)) return;
@@ -49,25 +42,16 @@ export function RequestForm({ kind }: { kind: "reservation" | "event" | "caterin
         Date
         <input type="date" min={dateMin} name="date" required />
       </label>
-      {kind === "reservation" ? (
-        <label>
-          Time (East Africa Time)
-          <input type="time" name="time" required />
-        </label>
-      ) : (
-        <label>
-          Event type
-          <input
-            name="event type"
-            placeholder={
-              kind === "event"
-                ? "Birthday, meeting, gathering…"
-                : "Office lunch, meeting, function…"
-            }
-            required
-          />
-        </label>
-      )}
+      <label>
+        Event type
+        <input
+          name="event type"
+          placeholder={
+            kind === "event" ? "Birthday, meeting, gathering…" : "Office lunch, meeting, function…"
+          }
+          required
+        />
+      </label>
       <label>
         Number of guests
         <Select value={guests} onValueChange={setGuests}>
@@ -98,12 +82,8 @@ export function RequestForm({ kind }: { kind: "reservation" | "event" | "caterin
         />
       </label>
       <label className="wide">
-        {kind === "reservation" ? "Occasion (optional)" : "Tell us about your plans"}
-        <textarea
-          name="details"
-          required={kind !== "reservation"}
-          placeholder="A little detail helps us welcome you."
-        />
+        Tell us about your plans
+        <textarea name="details" required placeholder="A little detail helps us welcome you." />
       </label>
       {error && (
         <p role="alert" className="error-text wide">
@@ -113,8 +93,7 @@ export function RequestForm({ kind }: { kind: "reservation" | "event" | "caterin
       <div className="wide">
         <ConfigurationNotice />
         <button className="btn" disabled={!validKenyanPhone(business.whatsapp)}>
-          Request {kind === "reservation" ? "a table" : kind === "event" ? "an event" : "catering"}{" "}
-          on WhatsApp <ArrowRight size={14} />
+          Request {kind === "event" ? "an event" : "catering"} on WhatsApp <ArrowRight size={14} />
         </button>
         <p className="dietary">
           Your request is not confirmed until the cafe responds. Information is shared through
@@ -122,29 +101,6 @@ export function RequestForm({ kind }: { kind: "reservation" | "event" | "caterin
         </p>
       </div>
     </form>
-  );
-}
-export function ReservationPage() {
-  return (
-    <div className="container">
-      <Intro
-        label="Make yourself at home"
-        title="A table for your good moments."
-        description="A catch-up over lunch. A family meal. A quiet dinner for two. Send a table request and let the cafe confirm the details."
-      />
-      <div className="page-content form-layout">
-        <div>
-          <h2>We look forward to welcoming you.</h2>
-          <p>
-            All reservation times are in East Africa Time (UTC+3). Opening hours: {business.hours}.
-          </p>
-          <p>Please wait for the cafe’s response before treating a request as confirmed.</p>
-        </div>
-        <div className="form-panel">
-          <RequestForm kind="reservation" />
-        </div>
-      </div>
-    </div>
   );
 }
 export function GatheringsPage({ kind }: { kind: "event" | "catering" }) {

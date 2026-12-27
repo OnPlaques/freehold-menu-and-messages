@@ -2,7 +2,6 @@ import { describe, it, expect } from "vitest";
 import {
   validKenyanPhone,
   todayEAT,
-  validReservation,
   basketTotal,
   canSendOrder,
   whatsappUrl,
@@ -53,12 +52,6 @@ describe("Owner service rules", () => {
   });
   it("uses East Africa Time at midnight", () =>
     expect(todayEAT(new Date("2026-12-24T22:00:00Z"))).toBe("2026-12-25"));
-  it("rejects past reservation dates and past times", () => {
-    const now = new Date("2026-12-24T12:00:00Z");
-    expect(validReservation("2026-12-23", "18:00", now)).toBe(false);
-    expect(validReservation("2026-12-24", "14:00", now)).toBe(false);
-    expect(validReservation("2026-12-25", "18:00", now)).toBe(true);
-  });
   it("never invents an order total from missing prices", () => {
     expect(
       basketTotal(

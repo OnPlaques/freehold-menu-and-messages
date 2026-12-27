@@ -10,6 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BreakfastRouteImport } from './routes/breakfast'
 import { Route as CateringRouteImport } from './routes/catering'
 import { Route as ContactRouteImport } from './routes/contact'
@@ -21,14 +23,25 @@ import { Route as MenuRouteImport } from './routes/menu'
 import { Route as OrderRouteImport } from './routes/order'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as ReserveRouteImport } from './routes/reserve'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SignatureRouteImport } from './routes/signature'
 import { Route as StoryRouteImport } from './routes/story'
+import { Route as AuthenticatedStaffRouteImport } from './routes/_authenticated/staff'
 import { Route as JournalIndexRouteImport } from './routes/journal.index'
 import { Route as JournalSlugRouteImport } from './routes/journal.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BreakfastRoute = BreakfastRouteImport.update({
@@ -86,6 +99,11 @@ const ReserveRoute = ReserveRouteImport.update({
   path: '/reserve',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SignatureRoute = SignatureRouteImport.update({
   id: '/signature',
   path: '/signature',
@@ -95,6 +113,11 @@ const StoryRoute = StoryRouteImport.update({
   id: '/story',
   path: '/story',
   getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedStaffRoute = AuthenticatedStaffRouteImport.update({
+  id: '/staff',
+  path: '/staff',
+  getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
 const JournalIndexRoute = JournalIndexRouteImport.update({
   id: '/',
@@ -109,6 +132,7 @@ const JournalSlugRoute = JournalSlugRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/breakfast': typeof BreakfastRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
@@ -120,13 +144,16 @@ export interface FileRoutesByFullPath {
   '/order': typeof OrderRoute
   '/privacy': typeof PrivacyRoute
   '/reserve': typeof ReserveRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signature': typeof SignatureRoute
   '/story': typeof StoryRoute
+  '/staff': typeof AuthenticatedStaffRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/': typeof JournalIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
   '/breakfast': typeof BreakfastRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
@@ -137,14 +164,18 @@ export interface FileRoutesByTo {
   '/order': typeof OrderRoute
   '/privacy': typeof PrivacyRoute
   '/reserve': typeof ReserveRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signature': typeof SignatureRoute
   '/story': typeof StoryRoute
+  '/staff': typeof AuthenticatedStaffRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal': typeof JournalIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
   '/breakfast': typeof BreakfastRoute
   '/catering': typeof CateringRoute
   '/contact': typeof ContactRoute
@@ -156,8 +187,10 @@ export interface FileRoutesById {
   '/order': typeof OrderRoute
   '/privacy': typeof PrivacyRoute
   '/reserve': typeof ReserveRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/signature': typeof SignatureRoute
   '/story': typeof StoryRoute
+  '/_authenticated/staff': typeof AuthenticatedStaffRoute
   '/journal/$slug': typeof JournalSlugRoute
   '/journal/': typeof JournalIndexRoute
 }
@@ -165,6 +198,7 @@ export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/auth'
     | '/breakfast'
     | '/catering'
     | '/contact'
@@ -176,13 +210,16 @@ export interface FileRouteTypes {
     | '/order'
     | '/privacy'
     | '/reserve'
+    | '/reset-password'
     | '/signature'
     | '/story'
+    | '/staff'
     | '/journal/$slug'
     | '/journal/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/auth'
     | '/breakfast'
     | '/catering'
     | '/contact'
@@ -193,13 +230,17 @@ export interface FileRouteTypes {
     | '/order'
     | '/privacy'
     | '/reserve'
+    | '/reset-password'
     | '/signature'
     | '/story'
+    | '/staff'
     | '/journal/$slug'
     | '/journal'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
+    | '/auth'
     | '/breakfast'
     | '/catering'
     | '/contact'
@@ -211,14 +252,18 @@ export interface FileRouteTypes {
     | '/order'
     | '/privacy'
     | '/reserve'
+    | '/reset-password'
     | '/signature'
     | '/story'
+    | '/_authenticated/staff'
     | '/journal/$slug'
     | '/journal/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
   BreakfastRoute: typeof BreakfastRoute
   CateringRoute: typeof CateringRoute
   ContactRoute: typeof ContactRoute
@@ -230,6 +275,7 @@ export interface RootRouteChildren {
   OrderRoute: typeof OrderRoute
   PrivacyRoute: typeof PrivacyRoute
   ReserveRoute: typeof ReserveRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   SignatureRoute: typeof SignatureRoute
   StoryRoute: typeof StoryRoute
 }
@@ -241,6 +287,20 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/breakfast': {
@@ -320,6 +380,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReserveRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/signature': {
       id: '/signature'
       path: '/signature'
@@ -333,6 +400,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/story'
       preLoaderRoute: typeof StoryRouteImport
       parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/staff': {
+      id: '/_authenticated/staff'
+      path: '/staff'
+      fullPath: '/staff'
+      preLoaderRoute: typeof AuthenticatedStaffRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
     }
     '/journal/': {
       id: '/journal/'
@@ -351,6 +425,17 @@ declare module '@tanstack/react-router' {
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedStaffRoute: typeof AuthenticatedStaffRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedStaffRoute: AuthenticatedStaffRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 interface JournalRouteChildren {
   JournalSlugRoute: typeof JournalSlugRoute
   JournalIndexRoute: typeof JournalIndexRoute
@@ -366,6 +451,8 @@ const JournalRouteWithChildren =
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
   BreakfastRoute: BreakfastRoute,
   CateringRoute: CateringRoute,
   ContactRoute: ContactRoute,
@@ -377,6 +464,7 @@ const rootRouteChildren: RootRouteChildren = {
   OrderRoute: OrderRoute,
   PrivacyRoute: PrivacyRoute,
   ReserveRoute: ReserveRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   SignatureRoute: SignatureRoute,
   StoryRoute: StoryRoute,
 }

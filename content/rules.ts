@@ -13,13 +13,6 @@ export function todayEAT(now = new Date()) {
     .map((type) => parts.find((p) => p.type === type)?.value ?? "")
     .join("-");
 }
-export function validReservation(date: string, time: string, now = new Date()) {
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !/^\d{2}:\d{2}$/.test(time)) return false;
-  const stamp = new Date(`${date}T${time}:00+03:00`);
-  return (
-    Number.isFinite(stamp.getTime()) && date >= todayEAT(now) && stamp.getTime() > now.getTime()
-  );
-}
 export function basketTotal(items: MenuItem[], basket: Record<string, number>) {
   const active = items.filter((i) => (basket[i.id] ?? 0) > 0);
   if (active.some((i) => i.price === null)) return null;
@@ -28,7 +21,7 @@ export function basketTotal(items: MenuItem[], basket: Record<string, number>) {
 export function canSendOrder(items: MenuItem[], basket: Record<string, number>) {
   return validKenyanPhone(business.whatsapp) && items.some((i) => (basket[i.id] ?? 0) > 0);
 }
-function internationalPhone(phone: string) {
+export function internationalPhone(phone: string) {
   return phone.replace(/[\s+-]/g, "").replace(/^0/, "254");
 }
 export function callUrl(phone: string) {

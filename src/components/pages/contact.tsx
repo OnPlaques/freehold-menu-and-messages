@@ -64,7 +64,7 @@ export function ContactPage() {
             <p>{business.delivery} Please ask the cafe about fees and arrangements.</p>
           </div>
           <Link to="/reserve" className="btn">
-            Request a table <ArrowRight size={14} />
+            Reserve a table <ArrowRight size={14} />
           </Link>
         </div>
         <div>

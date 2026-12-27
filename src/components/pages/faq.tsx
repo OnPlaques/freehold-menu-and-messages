@@ -17,7 +17,7 @@ const faqs = [
   ],
   [
     "How do table reservations work?",
-    "Choose a future date and time in East Africa Time, then send a WhatsApp request. A table is not reserved until the cafe confirms it.",
+    "Choose your guests, date and arrival time, then pick a free table. It is booked as soon as you tap Book. If every table is taken, send a table request and the cafe will message you when one is free.",
   ],
   [
     "Is the menu final?",

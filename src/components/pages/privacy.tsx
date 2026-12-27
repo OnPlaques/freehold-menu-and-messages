@@ -16,22 +16,30 @@ export function PrivacyPage() {
         <h2>What you choose to share</h2>
         <p>
           Ordering and enquiry forms ask for your name, phone number, order or event details, and
-          sometimes a delivery address. Do not include sensitive information. Form entries and your
-          plate stay in the open page; this website does not save submissions to a database or
-          browser storage.
+          sometimes a delivery address. Do not include sensitive information. Order, event and
+          catering entries and your plate stay in the open page; this website does not save them.
+        </p>
+        <h2>Table bookings and requests</h2>
+        <p>
+          When you book a table or ask for one, we save your name, phone number, number of guests,
+          date, time, table and any occasion you add. The cafe uses them to hold your table and to
+          contact you about it. Only cafe staff who sign in can see them; other visitors never can.
+          Each booking or request is also emailed to the owner of this website. Your confirmation
+          stays in this browser tab until you close it.
         </p>
         <h2>WhatsApp requests</h2>
         <p>
-          When sending is enabled, choosing to request an order, table, event or catering opens
-          WhatsApp with your request filled in. You choose whether to send it. The cafe receives
-          information only after you send the message. WhatsApp’s own privacy terms apply; review
-          them before sending. The cafe must confirm the request.
+          When sending is enabled, choosing to request an order, event or catering, or to send your
+          table booking, opens WhatsApp with your request filled in. You choose whether to send it.
+          The cafe receives information only after you send the message. WhatsApp’s own privacy
+          terms apply; review them before sending. The cafe must confirm order, event and catering
+          requests.
         </p>
         <h2>How the cafe uses information</h2>
         <p>
           Information is intended to help respond to your request and arrange your meal or visit.
-          The owner must confirm who can access messages, how long they are retained and the lawful
-          basis for processing them. The retention period has not yet been confirmed.
+          The owner must confirm who can access messages and bookings, how long they are retained
+          and the lawful basis for processing them. The retention period has not yet been confirmed.
         </p>
         <h2>Site analytics</h2>
         <p>
@@ -59,8 +67,8 @@ export function PrivacyPage() {
         </p>
         <h2>Your choices and rights</h2>
         <p>
-          You can choose not to send a request. To ask about access, correction, deletion or other
-          rights under Kenya’s Data Protection Act 2019,{" "}
+          You can choose not to send a request. Staff can cancel a booking for you. To ask about
+          access, correction, deletion or other rights under Kenya’s Data Protection Act 2019,{" "}
           <ContactAction kind="call" className="text-link">
             call the cafe
           </ContactAction>

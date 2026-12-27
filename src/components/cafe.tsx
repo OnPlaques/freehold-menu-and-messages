@@ -293,6 +293,9 @@ export function Footer() {
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Freehold Chicken Cafe. All rights reserved.</span>
           <Link to="/privacy">Privacy notice</Link>
+          <Link to="/staff" preload={false}>
+            Staff login
+          </Link>
           <span>Made for good moments.</span>
         </div>
       </div>
