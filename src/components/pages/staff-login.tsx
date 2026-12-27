@@ -184,10 +184,15 @@ export function ResetPasswordPage() {
   const [state, setState] = useState<"checking" | "ready" | "expired">("checking");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [recoveryLink] = useState(
+    () => new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery",
+  );
   useEffect(() => {
-    // Opening the emailed link signs the person in for this one change.
-    supabase.auth.getSession().then(({ data }) => setState(data.session ? "ready" : "expired"));
-  }, []);
+    // The auth client consumes the recovery hash before getSession resolves. Keep the type first.
+    supabase.auth
+      .getSession()
+      .then(({ data }) => setState(data.session && recoveryLink ? "ready" : "expired"));
+  }, [recoveryLink]);
   return (
     <div className="container">
       <div className="booking booking-narrow booking-body">

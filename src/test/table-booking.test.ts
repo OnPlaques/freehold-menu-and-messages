@@ -65,6 +65,7 @@ beforeAll(async () => {
     create table storage.objects (id uuid, bucket_id text);
   `);
   await db.exec(readFileSync("drizzle/migrations/0000_table_booking.sql", "utf8"));
+  await db.exec(readFileSync("drizzle/migrations/0001_staff_email_role_changes.sql", "utf8"));
 }, 60_000);
 beforeEach(async () => {
   await db.exec("reset role; truncate table_bookings, table_requests; delete from dining_tables;");
@@ -239,5 +240,7 @@ describe("Who can see bookings", () => {
     ).rejects.toThrow(/permission denied/);
     await as("authenticated", stranger, "update table_bookings set status = 'cancelled'");
     expect(await one("select status from table_bookings")).toBe("booked");
+    await db.query("update auth.users set email = 'different@example.com' where id = $1", [staff]);
+    expect(await as("authenticated", staff, read)).toEqual([]);
   });
 });

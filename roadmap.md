@@ -1,6 +1,7 @@
 # Current work
 
-The owner confirmed the white oval chicken-in-sauce photo as ½ Chicken Plain; assigned without changing its KSh 700 price. Other new photos are unassigned where portions are unclear or framing is less suitable.
+- Table bookings are complete and checked: instant confirmation, concurrent booking protection, waiting-list matching, staff add/edit/photo/cancel/free, sign-out, visitor privacy and 26 rule tests.
+- The owner must sign in using freeholdchickencafe@gmail.com, confirm or correct the three tables from their design, and add actual table photos. The email/password and social buttons are configured; actual owner sign-in and password recovery email are not yet exercised.
 
 - Optional street address remains unknown. Opening hours are confirmed as 7:30 AM–9:00 PM. Email, family history, ample parking and delivery within Nakuru town are supplied; delivery fees remain unconfirmed. Exact map coordinates and directions are configured.
 - Await actual cafe/team/space photographs and owner review of journal and privacy drafts.

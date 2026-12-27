@@ -14,34 +14,58 @@ export const staffQuery = queryOptions({
   queryKey: ["staff"],
   refetchInterval: 20_000,
   queryFn: async () => {
+    const today = eatParts(Date.now()).date;
+    // Upcoming visits have a finite horizon; keep old held tables too. Page every list until empty,
+    // because the Data API can return fewer rows than the page size.
+    const all = async <T>(
+      getPage: (
+        from: number,
+      ) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>,
+    ) => {
+      const rows: T[] = [];
+      for (;;) {
+        const page = must(await getPage(rows.length));
+        if (!page.length) return rows;
+        rows.push(...page);
+      }
+    };
     const roles = must(await supabase.from("user_roles").select("role").eq("role", "admin"));
     if (roles.length === 0) return null;
     const [tables, bookings, requests, matches, settings] = await Promise.all([
-      supabase
-        .from("dining_tables")
-        .select("id, name, location, seats, photo_path, is_active")
-        .order("seats")
-        .order("name")
-        .order("id"),
-      supabase
-        .from("table_bookings")
-        .select(
-          "id, table_id, guest_name, guest_phone, guests, occasion, starts_at, until_at, visit_date",
-        )
-        .eq("status", "booked")
-        .order("starts_at")
-        .order("id"),
-      supabase
-        .from("table_requests")
-        .select("id, guest_name, guest_phone, guests, starts_at, visit_date, status")
-        .in("status", ["waiting", "messaged"])
-        .gte("visit_date", eatParts(Date.now()).date)
-        .order("created_at")
-        .order("id"),
-      supabase.rpc("waiting_matches"),
+      all((from) =>
+        supabase
+          .from("dining_tables")
+          .select("id, name, location, seats, photo_path, is_active")
+          .order("seats")
+          .order("name")
+          .order("id")
+          .range(from, from + 199),
+      ),
+      all((from) =>
+        supabase
+          .from("table_bookings")
+          .select(
+            "id, table_id, guest_name, guest_phone, guests, occasion, starts_at, until_at, visit_date",
+          )
+          .eq("status", "booked")
+          .order("starts_at")
+          .order("id")
+          .range(from, from + 199),
+      ),
+      all((from) =>
+        supabase
+          .from("table_requests")
+          .select("id, guest_name, guest_phone, guests, starts_at, visit_date, status")
+          .in("status", ["waiting", "messaged"])
+          .gte("visit_date", today)
+          .order("created_at")
+          .order("id")
+          .range(from, from + 199),
+      ),
+      all((from) => supabase.rpc("waiting_matches").range(from, from + 199)),
       supabase.from("booking_settings").select("turn_minutes").single(),
     ]);
-    const tableRows = must(tables);
+    const tableRows = tables;
     const paths = tableRows.flatMap((t) => (t.photo_path ? [t.photo_path] : []));
     const signed = paths.length
       ? await supabase.storage.from(PHOTOS).createSignedUrls(paths, 3600)
@@ -52,9 +76,9 @@ export const staffQuery = queryOptions({
         ...t,
         photoUrl: (t.photo_path && photos.get(t.photo_path)) || null,
       })),
-      bookings: must(bookings),
-      requests: must(requests),
-      matches: must(matches),
+      bookings,
+      requests,
+      matches,
       turnMinutes: must(settings).turn_minutes,
     };
   },
@@ -76,7 +100,7 @@ export async function closeBooking(id: string, status: "freed" | "cancelled") {
   if (rows.length === 0) throw new Error("already closed");
 }
 export async function markRequest(id: string, status: "messaged" | "closed") {
-  must(
+  const rows = must(
     await supabase
       .from("table_requests")
       .update(
@@ -86,6 +110,7 @@ export async function markRequest(id: string, status: "messaged" | "closed") {
       .in("status", ["waiting", "messaged"])
       .select("id"),
   );
+  if (!rows.length) throw new Error("request already closed");
 }
 export async function saveTurnMinutes(turn_minutes: number) {
   must(

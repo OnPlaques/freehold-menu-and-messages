@@ -8,6 +8,13 @@
       "when": 1798330217084,
       "tag": "0000_table_booking",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798332345269,
+      "tag": "0001_staff_email_role_changes",
+      "breakpoints": true
     }
   ]
 }
