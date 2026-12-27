@@ -1040,6 +1040,36 @@ label button[role="combobox"] {
 }
 
 /* ---------- Table booking ---------- */
+.delivery-location {
+  min-width: 0;
+  padding-top: 8px;
+}
+.delivery-area-results,
+.delivery-location-result {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--control-border);
+  border-radius: var(--radius);
+}
+.delivery-area-results {
+  max-height: 240px;
+  overflow-y: auto;
+}
+.delivery-area-results > button {
+  min-height: 44px;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  text-align: left;
+}
+.delivery-area-results > button:hover {
+  background: var(--secondary);
+}
+.delivery-location-result {
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+
 .booking {
   width: 100%;
   max-width: 620px;

@@ -3,6 +3,12 @@ import { ArrowRight, Plus, Minus, Trash2 } from "lucide-react";
 import { AddToBasket, Intro, FoodPhoto, ConfigurationNotice, CategoryNav } from "@/components/cafe";
 import { openWhatsApp } from "@/lib/whatsapp";
 import { useBasket } from "@/hooks/use-basket";
+import { DeliveryLocation } from "@/components/delivery-location";
+import {
+  deliveryDetailsError,
+  deliveryMessage,
+  type DeliveryDetails,
+} from "../../../content/delivery";
 import { business, menu } from "../../../content/business";
 import { priceLabel, basketTotal, validKenyanPhone, canSendOrder } from "../../../content/rules";
 
@@ -10,6 +16,11 @@ export function OrderPage({ category = "All" }: { category?: string }) {
   const { basket, change, remove } = useBasket();
   const [fulfilment, setFulfilment] = useState("Pickup");
   const [error, setError] = useState("");
+  const [delivery, setDelivery] = useState<DeliveryDetails>({
+    area: "",
+    address: "",
+    location: null,
+  });
   const active = menu.filter((i) => (basket[i.id] ?? 0) > 0);
   const total = basketTotal(menu, basket);
   return (
@@ -83,8 +94,12 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                   return;
                 }
                 if (!canSendOrder(menu, basket)) return;
+                if (fulfilment === "Delivery" && deliveryDetailsError(delivery)) {
+                  setError(deliveryDetailsError(delivery));
+                  return;
+                }
                 setError("");
-                const message = `Order request\n${active.map((i) => `${basket[i.id]} × ${i.name} — ${i.price === null ? "price to be confirmed" : priceLabel(i.price)}`).join("\n")}\nFood total: ${total === null ? "to be confirmed" : priceLabel(total)}\n${fulfilment}\nName: ${data.get("name")}\nPhone: ${phone}\nDelivery address: ${data.get("address") ?? "N/A"}\nInstructions: ${data.get("instructions")}\nPlease confirm any unlisted prices, availability, delivery fee and payment arrangements.`;
+                const message = `Order request\n${active.map((i) => `${basket[i.id]} × ${i.name} — ${i.price === null ? "price to be confirmed" : priceLabel(i.price)}`).join("\n")}\nFood total: ${total === null ? "to be confirmed" : priceLabel(total)}\n${fulfilment}\nName: ${data.get("name")}\nPhone: ${phone}\n${deliveryMessage(fulfilment, delivery)}\nInstructions: ${data.get("instructions")}\nPlease confirm any unlisted prices, availability, delivery fee and payment arrangements.`;
                 openWhatsApp(message);
               }}
             >
@@ -96,7 +111,10 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                       name="fulfilment"
                       value={v}
                       checked={fulfilment === v}
-                      onChange={() => setFulfilment(v)}
+                      onChange={() => {
+                        setFulfilment(v);
+                        setError("");
+                      }}
                     />
                     {v}
                   </label>
@@ -117,13 +135,7 @@ export function OrderPage({ category = "All" }: { category?: string }) {
                 />
               </label>
               {fulfilment === "Delivery" && (
-                <label>
-                  Delivery address
-                  <input name="address" required />
-                  <span className="dietary">
-                    {business.delivery} Fees and arrangements are confirmed by the cafe.
-                  </span>
-                </label>
+                <DeliveryLocation details={delivery} onChange={setDelivery} />
               )}
               <label>
                 Special instructions

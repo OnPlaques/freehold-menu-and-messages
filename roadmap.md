@@ -1,5 +1,7 @@
 # Current work
 
+- Delivery location sharing, searchable real Nakuru town area suggestions and WhatsApp location details are complete. Desktop/phone checks cover permission denial, manual address, shared coordinates, removal and pickup isolation; delivery rule tests pass. Coverage confirmed: Nakuru town only; exact destination and fees remain subject to cafe confirmation. Admin work stays deferred until the owner asks, before domain connection.
+
 - Table bookings are complete and checked: instant confirmation, concurrent booking protection, waiting-list matching, staff add/edit/photo/cancel/free, sign-out, visitor privacy and 26 rule tests.
 - The owner must sign in using freeholdchickencafe@gmail.com, confirm or correct the three tables from their design, and add actual table photos. The email/password and social buttons are configured; actual owner sign-in and password recovery email are not yet exercised.
 
