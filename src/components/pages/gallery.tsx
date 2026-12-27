@@ -21,6 +21,10 @@ function Photo({ photo, className }: { photo: GalleryPhoto; className?: string }
     <img
       className={className ?? "gallery-own-photo"}
       src={photo.src}
+      srcSet="/photos/our-kitchen-small.webp 480w, /photos/our-kitchen.webp 1200w"
+      sizes="(max-width: 767px) 100vw, 600px"
+      loading="lazy"
+      decoding="async"
       alt={photo.title}
       width={1200}
       height={900}
